@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --el-ice: #46c1ff;
+  --el-earth: #4dff4d;
+  --el-fire: #ff5a36;
+  --el-energy: #b66cff;
+  --el-holy: #ffe866;
+  --el-death: #b0b0b0;
+  --el-physical: #e0c8a0;
+  --tier-bronze: #b0713a;
+  --tier-silver: #b8c4cc;
+  --tier-gold: #e5b842;
+  --tier-platinum: #63e6e2;
+}
+
+body {
+  background: #1f1f1f;
+  color: #dfdfdf;
+  font: 12px/1.4 Verdana, Tahoma, sans-serif;
+}
+
+@layer components {
+  .tibia-title {
+    border: 1px solid #5a5a5a;
+    background: #3a3a3a;
+    padding: 4px 8px;
+    font-weight: bold;
+  }
+  .tibia-panel {
+    border: 2px solid #5a5a5a;
+    background: #2b2b2b;
+    padding: 8px;
+    box-shadow: inset 1px 1px 0 #6e6e6e, inset -1px -1px 0 #151515;
+  }
+  .tibia-inset {
+    border: 1px solid;
+    border-color: #151515 #5a5a5a #5a5a5a #151515;
+    background: #1f1f1f;
+    padding: 3px 6px;
+  }
+  .tibia-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  dt {
+    color: #9a9a9a;
+  }
+}
+
+:focus-visible {
+  outline: 1px solid #e5b842;
+}
