@@ -1,4 +1,4 @@
-import type { Element, LevelGroup, Tier, Vocation } from './types';
+import type { Difficulty, Element, LevelGroup, Tier, Vocation } from './types';
 
 /** Elementos que cada vocação usa de verdade para caçar. */
 export const VOCATIONS: Record<Vocation, { label: string; elements: Element[]; levelGroup: LevelGroup }> = {
@@ -11,15 +11,26 @@ export const VOCATIONS: Record<Vocation, { label: string; elements: Element[]; l
   MO: { label: 'Monk', elements: ['physical', 'energy', 'earth'], levelGroup: 'knight' },
 };
 
-/** Tier = estrelas do escudo da bounty. Multiplicadores do Tibia original (Winter Update 2026). Ainda não confirmados no RubinOT. */
+/**
+ * Tier = estrelas do escudo da bounty. No RubinOT, 2 estrelas pagam 4x e sem escudo paga 1x
+ * (visto no jogo). 2x e 8x vêm do Tibia original.
+ */
 export const TIERS: Record<Tier, { label: string; stars: number; multiplier: number; bonus: number }> = {
-  bronze: { label: 'Bronze', stars: 1, multiplier: 1, bonus: 0 },
-  silver: { label: 'Prata', stars: 2, multiplier: 2, bonus: 6 },
-  gold: { label: 'Ouro', stars: 3, multiplier: 4, bonus: 12 },
-  platinum: { label: 'Platina', stars: 4, multiplier: 8, bonus: 18 },
+  none: { label: 'Sem escudo', stars: 0, multiplier: 1, bonus: 0 },
+  silver: { label: 'Prata', stars: 1, multiplier: 2, bonus: 6 },
+  gold: { label: 'Ouro', stars: 2, multiplier: 4, bonus: 12 },
+  platinum: { label: 'Platina', stars: 3, multiplier: 8, bonus: 18 },
 };
 
-/** Elite: valores do Tibia original. A criatura bate mais e recebe menos dano. */
+/** Pontos de uma task sem escudo. Especialista (16) confere com o RubinOT; o resto é do Tibia original. */
+export const DIFFICULTIES: Record<Difficulty, { label: string; points: number; bestiary: string[] }> = {
+  beginner: { label: 'Iniciante', points: 3, bestiary: ['Easy'] },
+  adept: { label: 'Adepto', points: 7, bestiary: ['Easy', 'Medium'] },
+  expert: { label: 'Especialista', points: 16, bestiary: ['Medium', 'Hard'] },
+  master: { label: 'Mestre', points: 27, bestiary: ['Hard', 'Challenging'] },
+};
+
+/** Elite: os 25% aparecem no RubinOT; os 75% vêm do Tibia original. A criatura bate mais e recebe menos dano. */
 export const ELITE = { damageTaken: 1.75, damageDealt: 0.75 };
 
 /** Pesos provisórios: ajuste aqui conforme a experiência no RubinOT. */
@@ -42,4 +53,8 @@ export const SCORE = {
   hpPerLevel: 40,
   /** Level mínimo estimado = fator * raiz(HP). Descarta levels de área baixos demais. */
   floorFactor: 1.35,
+  /** Sem hunt confiável: level = factor * HP^power, curva ajustada às hunts da wiki. */
+  levelCurve: { factor: 1.55, power: 0.57 },
+  /** Mediana das hunts da wiki para criaturas Challenging. */
+  challengingLevel: 600,
 };

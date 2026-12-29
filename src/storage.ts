@@ -1,4 +1,4 @@
-import { TIERS, VOCATIONS } from './core/config';
+import { DIFFICULTIES, TIERS, VOCATIONS } from './core/config';
 import type { PlayerState, Slot } from './core/types';
 
 export interface AppState {
@@ -8,8 +8,8 @@ export interface AppState {
 
 const KEY = 'exivatask:v1';
 const DEFAULT: AppState = {
-  player: { vocation: 'ED', level: 200, elite: false, rerollTokens: 5, tokenCap: 10 },
-  slots: [0, 1, 2].map(() => ({ creature: '', tier: 'bronze' as const })),
+  player: { vocation: 'ED', level: 200, difficulty: 'expert', elite: false, rerollTokens: 5, tokenCap: 10 },
+  slots: [0, 1, 2].map(() => ({ creature: '', tier: 'none' as const })),
 };
 
 const int = (value: unknown, min: number, max: number, fallback: number) =>
@@ -25,6 +25,7 @@ export function loadState(): AppState {
       player: {
         vocation: p && Object.hasOwn(VOCATIONS, p.vocation) ? p.vocation : DEFAULT.player.vocation,
         level: int(p?.level, 1, 9999, DEFAULT.player.level),
+        difficulty: p && Object.hasOwn(DIFFICULTIES, p.difficulty) ? p.difficulty : DEFAULT.player.difficulty,
         elite: p?.elite === true,
         tokenCap,
         rerollTokens: int(p?.rerollTokens, 0, tokenCap, DEFAULT.player.rerollTokens),

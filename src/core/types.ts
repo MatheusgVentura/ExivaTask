@@ -1,6 +1,7 @@
 export type Vocation = 'ED' | 'MS' | 'EK' | 'RP' | 'MO';
 export type Element = 'physical' | 'earth' | 'fire' | 'death' | 'energy' | 'holy' | 'ice';
-export type Tier = 'bronze' | 'silver' | 'gold' | 'platinum';
+export type Tier = 'none' | 'silver' | 'gold' | 'platinum';
+export type Difficulty = 'beginner' | 'adept' | 'expert' | 'master';
 export type Verdict = 'PEGAR' | 'OK' | 'REROLL';
 export type LevelGroup = 'knight' | 'paladin' | 'mage';
 export type CreatureTag = 'sense_invis' | 'para_immune' | 'mana_drain' | 'chain' | 'chain_solo_lethal';
@@ -15,8 +16,11 @@ export interface Creature {
   name: string;
   hp: number;
   xp: number;
+  /** Classe do Bestiary: Dragon, Undead... */
+  class: string;
   bestiary: string;
-  /** Dano recebido por elemento, em %. 100 = neutro, 0 = imune. */
+  occurrence: string;
+  /** Dano recebido por elemento, em %. 100 = neutro, 0 = imune, negativo = cura. */
   modifiers: Record<Element, number>;
   tags: CreatureTag[];
   respawns: Respawn[];
@@ -25,6 +29,7 @@ export interface Creature {
 export interface PlayerState {
   vocation: Vocation;
   level: number;
+  difficulty: Difficulty;
   elite: boolean;
   rerollTokens: number;
   tokenCap: 10 | 20;
