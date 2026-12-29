@@ -1,0 +1,2913 @@
+[
+  {
+    "name": "Rotworm",
+    "hp": 65,
+    "xp": 40,
+    "bestiary": "Easy",
+    "modifiers": {
+      "physical": 100,
+      "earth": 100,
+      "fire": 100,
+      "death": 100,
+      "energy": 100,
+      "holy": 100,
+      "ice": 100
+    },
+    "tags": [],
+    "respawns": [
+      {
+        "name": "Ancient Temple",
+        "city": "Thais",
+        "levels": {
+          "knight": 8,
+          "paladin": 13,
+          "mage": 8
+        }
+      },
+      {
+        "name": "Folda",
+        "city": "Carlin",
+        "levels": {
+          "knight": 7,
+          "paladin": 7,
+          "mage": 7
+        }
+      },
+      {
+        "name": "Fibula Dungeon",
+        "city": "Thais",
+        "levels": {
+          "knight": 9,
+          "paladin": 9,
+          "mage": 9
+        }
+      },
+      {
+        "name": "Ferngrims Gate",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 55,
+          "paladin": 50,
+          "mage": 45
+        }
+      },
+      {
+        "name": "Dwarf Mines",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 8,
+          "paladin": 13,
+          "mage": 14
+        }
+      },
+      {
+        "name": "Hellgate",
+        "city": "Ab'Dendriel",
+        "levels": {
+          "knight": 50,
+          "paladin": 45,
+          "mage": 35
+        }
+      },
+      {
+        "name": "Darashia Rotworm Caves",
+        "city": "Darashia",
+        "levels": {
+          "knight": 8,
+          "paladin": 8,
+          "mage": 7
+        }
+      },
+      {
+        "name": "Fenrock",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Green Claw Swamp",
+        "city": "Venore",
+        "levels": {
+          "knight": 25,
+          "paladin": 25,
+          "mage": 25
+        }
+      }
+    ]
+  },
+  {
+    "name": "Cyclops",
+    "hp": 260,
+    "xp": 150,
+    "bestiary": "Easy",
+    "modifiers": {
+      "physical": 100,
+      "earth": 110,
+      "fire": 100,
+      "death": 110,
+      "energy": 75,
+      "holy": 80,
+      "ice": 100
+    },
+    "tags": [],
+    "respawns": [
+      {
+        "name": "Plains of Havoc",
+        "city": "Venore",
+        "levels": {
+          "knight": 25,
+          "paladin": 20,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Mount Sternum",
+        "city": "Thais",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Femor Hills",
+        "city": "Carlin",
+        "levels": {
+          "knight": 8,
+          "paladin": 8,
+          "mage": 9
+        }
+      },
+      {
+        "name": "Cyclops Camp",
+        "city": "Thais",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Cyclopolis",
+        "city": "Edron",
+        "levels": {
+          "knight": 40,
+          "paladin": 34,
+          "mage": 45
+        }
+      },
+      {
+        "name": "Ancient Temple",
+        "city": "Thais",
+        "levels": {
+          "knight": 8,
+          "paladin": 13,
+          "mage": 8
+        }
+      },
+      {
+        "name": "Shadowthorn",
+        "city": "Venore",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 30
+        }
+      },
+      {
+        "name": "Orc Fort",
+        "city": "Venore",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Mistrock",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 35,
+          "paladin": 30,
+          "mage": 30
+        }
+      },
+      {
+        "name": "Foreigner Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 25,
+          "paladin": 25,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Outlaw Camp",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Forsaken Mine/Cyclopes",
+        "city": "Ab'Dendriel",
+        "levels": {
+          "knight": 25,
+          "paladin": 20,
+          "mage": 20
+        }
+      }
+    ]
+  },
+  {
+    "name": "Dwarf Guard",
+    "hp": 245,
+    "xp": 165,
+    "bestiary": "Easy",
+    "modifiers": {
+      "physical": 80,
+      "earth": 80,
+      "fire": 105,
+      "death": 105,
+      "energy": 100,
+      "holy": 100,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis"
+    ],
+    "respawns": [
+      {
+        "name": "Dwarf Mines",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 29
+        }
+      },
+      {
+        "name": "Dwacatra",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 27
+        }
+      },
+      {
+        "name": "Ferngrims Gate",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 55,
+          "paladin": 50,
+          "mage": 45
+        }
+      },
+      {
+        "name": "Cyclopolis",
+        "city": "Edron",
+        "levels": {
+          "knight": 40,
+          "paladin": 34,
+          "mage": 45
+        }
+      },
+      {
+        "name": "Mount Sternum Undead Cave",
+        "city": "Thais",
+        "levels": {
+          "knight": 15,
+          "paladin": 15,
+          "mage": 13
+        }
+      },
+      {
+        "name": "Maze of Lost Souls",
+        "city": "Carlin",
+        "levels": {
+          "knight": 45,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Tiquanda Dwarf Cave",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 45,
+          "paladin": 35,
+          "mage": 30
+        }
+      },
+      {
+        "name": "Cormaya Dwarf Cave",
+        "city": "Edron",
+        "levels": {
+          "knight": 35,
+          "paladin": 30,
+          "mage": 30
+        }
+      }
+    ]
+  },
+  {
+    "name": "Dragon",
+    "hp": 1000,
+    "xp": 700,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 100,
+      "earth": 20,
+      "fire": 0,
+      "death": 100,
+      "energy": 80,
+      "holy": 100,
+      "ice": 110
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Ancient Temple",
+        "city": "Thais",
+        "levels": {
+          "knight": 8,
+          "paladin": 13,
+          "mage": 8
+        }
+      },
+      {
+        "name": "Darashia Dragon Lair",
+        "city": "Darashia",
+        "levels": {
+          "knight": 40,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Mount Sternum Dragon Cave",
+        "city": "Thais",
+        "levels": {
+          "knight": 40,
+          "paladin": 35,
+          "mage": 28
+        }
+      },
+      {
+        "name": "Mintwallin",
+        "city": "Thais",
+        "levels": {
+          "knight": 35,
+          "paladin": 30,
+          "mage": 27
+        }
+      },
+      {
+        "name": "Fibula Dungeon",
+        "city": "Thais",
+        "levels": {
+          "knight": 9,
+          "paladin": 9,
+          "mage": 9
+        }
+      },
+      {
+        "name": "Kazordoon Dragon Lair",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 50,
+          "paladin": 55,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Plains of Havoc",
+        "city": "Venore",
+        "levels": {
+          "knight": 25,
+          "paladin": 20,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Elven Bane",
+        "city": "Ab'Dendriel",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Maze of Lost Souls",
+        "city": "Carlin",
+        "levels": {
+          "knight": 45,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Shadowthorn",
+        "city": "Venore",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 30
+        }
+      },
+      {
+        "name": "Orc Fortress",
+        "city": "Venore",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Venore Dragon Lair",
+        "city": "Venore",
+        "levels": {
+          "knight": 50,
+          "paladin": 55,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Pits of Inferno",
+        "city": "Venore",
+        "levels": {
+          "knight": 160,
+          "paladin": 130,
+          "mage": 140
+        }
+      },
+      {
+        "name": "Hero Cave",
+        "city": "Edron",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Cyclopolis",
+        "city": "Edron",
+        "levels": {
+          "knight": 40,
+          "paladin": 34,
+          "mage": 45
+        }
+      },
+      {
+        "name": "Edron Dragon Lair",
+        "city": "Edron",
+        "levels": {
+          "knight": 65,
+          "paladin": 40,
+          "mage": 42
+        }
+      },
+      {
+        "name": "Goroma",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Kha'zeel Dragon Lairs/Kha'labal",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 40,
+          "paladin": 25,
+          "mage": 28
+        }
+      },
+      {
+        "name": "Kha'zeel Dragon Lairs/Tiquanda",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Draconia",
+        "city": "Ab'Dendriel",
+        "levels": {
+          "knight": 50,
+          "paladin": 45,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Dragonblaze Peaks",
+        "city": "Farmine",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Fenrock",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Krailos Steppe",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 80,
+          "paladin": 70,
+          "mage": 80
+        }
+      },
+      {
+        "name": "Crystal Lakes",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 19
+        }
+      }
+    ]
+  },
+  {
+    "name": "Giant Spider",
+    "hp": 1300,
+    "xp": 900,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 100,
+      "earth": 0,
+      "fire": 110,
+      "death": 100,
+      "energy": 80,
+      "holy": 100,
+      "ice": 80
+    },
+    "tags": [
+      "sense_invis"
+    ],
+    "respawns": [
+      {
+        "name": "Plains of Havoc",
+        "city": "Venore",
+        "levels": {
+          "knight": 25,
+          "paladin": 20,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Outlaw Camp",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Ghostlands",
+        "city": "Carlin",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 13
+        }
+      },
+      {
+        "name": "Hellgate",
+        "city": "Ab'Dendriel",
+        "levels": {
+          "knight": 50,
+          "paladin": 45,
+          "mage": 35
+        }
+      },
+      {
+        "name": "Mintwallin",
+        "city": "Thais",
+        "levels": {
+          "knight": 35,
+          "paladin": 30,
+          "mage": 27
+        }
+      },
+      {
+        "name": "Mad Mage Room",
+        "city": "Thais",
+        "levels": {
+          "knight": 40,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Ancient Temple",
+        "city": "Thais",
+        "levels": {
+          "knight": 8,
+          "paladin": 13,
+          "mage": 8
+        }
+      },
+      {
+        "name": "Mount Sternum Undead Cave",
+        "city": "Thais",
+        "levels": {
+          "knight": 15,
+          "paladin": 15,
+          "mage": 13
+        }
+      },
+      {
+        "name": "Green Claw Swamp",
+        "city": "Venore",
+        "levels": {
+          "knight": 25,
+          "paladin": 25,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Maze of Lost Souls",
+        "city": "Carlin",
+        "levels": {
+          "knight": 45,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Dwarf Mines",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 8,
+          "paladin": 13,
+          "mage": 14
+        }
+      },
+      {
+        "name": "Mushroom Gardens",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 80,
+          "paladin": 80,
+          "mage": 80
+        }
+      },
+      {
+        "name": "Drillworm Caves",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 90
+        }
+      },
+      {
+        "name": "Hero Cave",
+        "city": "Edron",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Edron Orc Cave",
+        "city": "Edron",
+        "levels": {
+          "knight": 55,
+          "paladin": 50,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Drefia",
+        "city": "Darashia",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 13
+        }
+      },
+      {
+        "name": "Forbidden Lands",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 100,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Malada",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Ramoa",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Arena and Zoo Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 20,
+          "paladin": 15,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Cemetery Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 45,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Fenrock",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Vengoth/Castle",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 95,
+          "paladin": 90,
+          "mage": 90
+        }
+      },
+      {
+        "name": "Vandura Mountain",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 80,
+          "paladin": 80,
+          "mage": 80
+        }
+      },
+      {
+        "name": "Robson Isle",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 80,
+          "paladin": 70,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Spider Caves",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Krailos Spider Lair",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 100,
+          "paladin": 100,
+          "mage": 100
+        }
+      },
+      {
+        "name": "Caverna Exanima",
+        "city": "Darashia",
+        "levels": {
+          "knight": 130,
+          "paladin": 80,
+          "mage": 80
+        }
+      }
+    ]
+  },
+  {
+    "name": "Bonebeast",
+    "hp": 515,
+    "xp": 580,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 100,
+      "earth": 0,
+      "fire": 110,
+      "death": 0,
+      "energy": 100,
+      "holy": 125,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Old Fortress",
+        "city": "Edron",
+        "levels": {
+          "knight": 60,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Helheim",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Ramoa",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Lich Hell",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 90,
+          "paladin": 90,
+          "mage": 90
+        }
+      },
+      {
+        "name": "Fenrock",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Vengoth",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Vandura Mountain",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 80,
+          "paladin": 80,
+          "mage": 80
+        }
+      },
+      {
+        "name": "Robson's Isle",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 80,
+          "paladin": 70,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Middle Spike",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 70,
+          "paladin": 70,
+          "mage": 70
+        }
+      },
+      {
+        "name": "Lion's Rock",
+        "city": "Darashia",
+        "levels": {
+          "knight": 70,
+          "paladin": 70,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Mother of Scarabs Lair",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 60,
+          "paladin": 55,
+          "mage": 55
+        }
+      },
+      {
+        "name": "Caverna Exanima",
+        "city": "Darashia",
+        "levels": {
+          "knight": 130,
+          "paladin": 80,
+          "mage": 80
+        }
+      }
+    ]
+  },
+  {
+    "name": "Dragon Lord",
+    "hp": 1900,
+    "xp": 2100,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 100,
+      "earth": 20,
+      "fire": 0,
+      "death": 100,
+      "energy": 80,
+      "holy": 100,
+      "ice": 110
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Ankrahmun Dragon Lairs",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 40,
+          "paladin": 25,
+          "mage": 28
+        }
+      },
+      {
+        "name": "Cyclopolis",
+        "city": "Edron",
+        "levels": {
+          "knight": 40,
+          "paladin": 34,
+          "mage": 45
+        }
+      },
+      {
+        "name": "Draconia",
+        "city": "Ab'Dendriel",
+        "levels": {
+          "knight": 50,
+          "paladin": 45,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Edron Dragon Lair",
+        "city": "Edron",
+        "levels": {
+          "knight": 65,
+          "paladin": 40,
+          "mage": 42
+        }
+      },
+      {
+        "name": "Fibula Dungeon",
+        "city": "Thais",
+        "levels": {
+          "knight": 9,
+          "paladin": 9,
+          "mage": 9
+        }
+      },
+      {
+        "name": "Maze of Lost Souls",
+        "city": "Carlin",
+        "levels": {
+          "knight": 45,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Pits of Inferno",
+        "city": "Venore",
+        "levels": {
+          "knight": 160,
+          "paladin": 130,
+          "mage": 140
+        }
+      },
+      {
+        "name": "Plains of Havoc",
+        "city": "Venore",
+        "levels": {
+          "knight": 25,
+          "paladin": 20,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Carlin Dragon Lair",
+        "city": "Carlin",
+        "levels": {
+          "knight": 70,
+          "paladin": 55,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Thais Dragon Lair",
+        "city": "Thais",
+        "levels": {
+          "knight": 60,
+          "paladin": 40,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Goroma Dragon Lairs",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 65,
+          "paladin": 65,
+          "mage": 65
+        }
+      },
+      {
+        "name": "Hot Spot",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 110,
+          "paladin": 90,
+          "mage": 90
+        }
+      },
+      {
+        "name": "Venore Dragon Lair",
+        "city": "Venore",
+        "levels": {
+          "knight": 50,
+          "paladin": 55,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Arena and Zoo Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 20,
+          "paladin": 15,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Fenrock",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Darashia Dragon Lair",
+        "city": "Darashia",
+        "levels": {
+          "knight": 40,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Razachai",
+        "city": "Farmine",
+        "levels": {
+          "knight": 130,
+          "paladin": 120,
+          "mage": 120
+        }
+      },
+      {
+        "name": "Dragonblaze Peaks",
+        "city": "Farmine",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Ferumbras Citadel",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 140,
+          "paladin": 140,
+          "mage": 160
+        }
+      },
+      {
+        "name": "Lower Spike",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 150,
+          "paladin": 150,
+          "mage": 150
+        }
+      },
+      {
+        "name": "Krailos Steppe",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 80,
+          "paladin": 70,
+          "mage": 80
+        }
+      }
+    ]
+  },
+  {
+    "name": "Frost Dragon",
+    "hp": 1800,
+    "xp": 2100,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 95,
+      "earth": 100,
+      "fire": 0,
+      "death": 90,
+      "energy": 100,
+      "holy": 100,
+      "ice": 0
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Okolnir",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 90,
+          "paladin": 80,
+          "mage": 110
+        }
+      },
+      {
+        "name": "Razachai",
+        "city": "Farmine",
+        "levels": {
+          "knight": 130,
+          "paladin": 120,
+          "mage": 120
+        }
+      },
+      {
+        "name": "Ice Witch Temple",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 80,
+          "paladin": 70,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Frost Dragon Tunnel",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 80,
+          "paladin": 75,
+          "mage": 75
+        }
+      },
+      {
+        "name": "Yakchal Crypt",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 180,
+          "paladin": 160,
+          "mage": 130
+        }
+      },
+      {
+        "name": "Dragonblaze Peaks",
+        "city": "Farmine",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      }
+    ]
+  },
+  {
+    "name": "Hydra",
+    "hp": 2350,
+    "xp": 2100,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 105,
+      "earth": 0,
+      "fire": 100,
+      "death": 100,
+      "energy": 110,
+      "holy": 70,
+      "ice": 50
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Hydra Mountain",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 85,
+          "paladin": 80,
+          "mage": 75
+        }
+      },
+      {
+        "name": "Tiquanda",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 35,
+          "paladin": 35,
+          "mage": 35
+        }
+      },
+      {
+        "name": "Forbidden Lands",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 100,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Talahu",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 80,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Ferumbras Citadel",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 140,
+          "paladin": 140,
+          "mage": 160
+        }
+      },
+      {
+        "name": "Arena and Zoo Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 20,
+          "paladin": 15,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Foreigner Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 25,
+          "paladin": 25,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Crystal Lake",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Oramond Hydra/Bog Raider Cave",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 100,
+          "paladin": 100,
+          "mage": 120
+        }
+      }
+    ]
+  },
+  {
+    "name": "Serpent Spawn",
+    "hp": 3000,
+    "xp": 3050,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 100,
+      "earth": 0,
+      "fire": 110,
+      "death": 100,
+      "energy": 110,
+      "holy": 100,
+      "ice": 80
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Talahu",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 80,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Medusa Cave",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 150,
+          "paladin": 120,
+          "mage": 140
+        }
+      },
+      {
+        "name": "Razachai",
+        "city": "Farmine",
+        "levels": {
+          "knight": 130,
+          "paladin": 120,
+          "mage": 120
+        }
+      },
+      {
+        "name": "Crystal Lakes",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Foreigner Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 25,
+          "paladin": 25,
+          "mage": 19
+        }
+      },
+      {
+        "name": "Magician Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 45,
+          "paladin": 45,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Medusa Tower",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      }
+    ]
+  },
+  {
+    "name": "Medusa",
+    "hp": 4500,
+    "xp": 4050,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 100,
+      "earth": 0,
+      "fire": 110,
+      "death": 100,
+      "energy": 110,
+      "holy": 100,
+      "ice": 80
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Vandura Mountain",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 80,
+          "paladin": 80,
+          "mage": 80
+        }
+      },
+      {
+        "name": "Talahu",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 80,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Medusa Cave",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 150,
+          "paladin": 120,
+          "mage": 140
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Medusa Tower",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      }
+    ]
+  },
+  {
+    "name": "Hero",
+    "hp": 1400,
+    "xp": 1200,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 90,
+      "earth": 50,
+      "fire": 70,
+      "death": 120,
+      "energy": 60,
+      "holy": 50,
+      "ice": 90
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Hero Cave",
+        "city": "Edron",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Magician Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 45,
+          "paladin": 45,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Old Fortress",
+        "city": "Edron",
+        "levels": {
+          "knight": 60,
+          "paladin": 60,
+          "mage": 60
+        }
+      }
+    ]
+  },
+  {
+    "name": "Warlock",
+    "hp": 3500,
+    "xp": 4000,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 105,
+      "earth": 5,
+      "fire": 0,
+      "death": 100,
+      "energy": 0,
+      "holy": 108,
+      "ice": 0
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune",
+      "mana_drain"
+    ],
+    "respawns": [
+      {
+        "name": "Demona",
+        "city": "Carlin",
+        "levels": {
+          "knight": 100,
+          "paladin": 80,
+          "mage": 70
+        }
+      },
+      {
+        "name": "Ghostland",
+        "city": "Carlin",
+        "levels": {
+          "knight": 20,
+          "paladin": 20,
+          "mage": 13
+        }
+      },
+      {
+        "name": "Oasis Tomb",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 10,
+          "paladin": 10,
+          "mage": 13
+        }
+      },
+      {
+        "name": "Fenrock",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 30,
+          "paladin": 30,
+          "mage": 25
+        }
+      },
+      {
+        "name": "Old Masonry",
+        "city": "Ab'Dendriel",
+        "levels": {
+          "knight": 120,
+          "paladin": 120,
+          "mage": 120
+        }
+      }
+    ]
+  },
+  {
+    "name": "Behemoth",
+    "hp": 4000,
+    "xp": 2500,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 90,
+      "earth": 20,
+      "fire": 70,
+      "death": 105,
+      "energy": 90,
+      "holy": 70,
+      "ice": 110
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Cyclopolis",
+        "city": "Edron",
+        "levels": {
+          "knight": 40,
+          "paladin": 34,
+          "mage": 45
+        }
+      },
+      {
+        "name": "Tarpit Tomb",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 25,
+          "paladin": 20,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Forbidden Lands",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 100,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Vandura Mountain",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 80,
+          "paladin": 80,
+          "mage": 80
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Formorgar Mines",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 75,
+          "paladin": 70,
+          "mage": 70
+        }
+      },
+      {
+        "name": "Arena and Zoo Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 20,
+          "paladin": 15,
+          "mage": 20
+        }
+      },
+      {
+        "name": "Demon Forge",
+        "city": "Edron",
+        "levels": {
+          "knight": 100,
+          "paladin": 100,
+          "mage": 105
+        }
+      },
+      {
+        "name": "Lower Spike",
+        "city": "Kazordoon",
+        "levels": {
+          "knight": 150,
+          "paladin": 150,
+          "mage": 150
+        }
+      },
+      {
+        "name": "Medusa Tower",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      },
+      {
+        "name": "Underground Glooth Factory",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 110,
+          "paladin": 100,
+          "mage": 100
+        }
+      }
+    ]
+  },
+  {
+    "name": "Demon",
+    "hp": 8200,
+    "xp": 6000,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 75,
+      "earth": 60,
+      "fire": 0,
+      "death": 80,
+      "energy": 50,
+      "holy": 112,
+      "ice": 112
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune",
+      "mana_drain"
+    ],
+    "respawns": [
+      {
+        "name": "Hero Cave",
+        "city": "Edron",
+        "levels": {
+          "knight": 130,
+          "paladin": 130,
+          "mage": 130
+        }
+      },
+      {
+        "name": "Goroma",
+        "city": "Liberty Bay",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 60
+        }
+      },
+      {
+        "name": "Razachai",
+        "city": "Farmine",
+        "levels": {
+          "knight": 130,
+          "paladin": 120,
+          "mage": 120
+        }
+      },
+      {
+        "name": "Pits of Inferno",
+        "city": "Venore",
+        "levels": {
+          "knight": 160,
+          "paladin": 130,
+          "mage": 140
+        }
+      },
+      {
+        "name": "Formorgar Mines",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 120,
+          "paladin": 120,
+          "mage": 120
+        }
+      },
+      {
+        "name": "Demon Forge",
+        "city": "Edron",
+        "levels": {
+          "knight": 100,
+          "paladin": 100,
+          "mage": 105
+        }
+      },
+      {
+        "name": "Alchemist Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 40,
+          "paladin": 35,
+          "mage": 35
+        }
+      },
+      {
+        "name": "Magician Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 45,
+          "paladin": 45,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Oramond Dungeon",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 160,
+          "paladin": 140,
+          "mage": 150
+        }
+      },
+      {
+        "name": "Abandoned Sewers",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      },
+      {
+        "name": "Hell Hub",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Halls of Ascension",
+        "city": "Farmine",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Hellspawn",
+    "hp": 3500,
+    "xp": 2550,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 90,
+      "earth": 20,
+      "fire": 60,
+      "death": 105,
+      "energy": 90,
+      "holy": 70,
+      "ice": 110
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Magician Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 45,
+          "paladin": 45,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Vengoth",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 50,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Formorgar Mines",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 75,
+          "paladin": 70,
+          "mage": 70
+        }
+      },
+      {
+        "name": "Oramond Dungeon",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 160,
+          "paladin": 140,
+          "mage": 150
+        }
+      },
+      {
+        "name": "Asura Palace",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      },
+      {
+        "name": "Asura Vaults",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 300,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Nightmare",
+    "hp": 2700,
+    "xp": 1800,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 100,
+      "earth": 0,
+      "fire": 80,
+      "death": 0,
+      "energy": 80,
+      "holy": 125,
+      "ice": 90
+    },
+    "tags": [
+      "sense_invis"
+    ],
+    "respawns": [
+      {
+        "name": "Pits of Inferno",
+        "city": "Venore",
+        "levels": {
+          "knight": 160,
+          "paladin": 130,
+          "mage": 140
+        }
+      },
+      {
+        "name": "Formorgar Mines",
+        "city": "Svargrond",
+        "levels": {
+          "knight": 75,
+          "paladin": 70,
+          "mage": 70
+        }
+      },
+      {
+        "name": "Cemetery Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 45,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Alchemist Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 40,
+          "paladin": 35,
+          "mage": 35
+        }
+      },
+      {
+        "name": "Vengoth/Castle",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 95,
+          "paladin": 90,
+          "mage": 90
+        }
+      },
+      {
+        "name": "Deeper Banuta",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 120,
+          "paladin": 90,
+          "mage": 95
+        }
+      },
+      {
+        "name": "Krailos Ruins",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 110,
+          "paladin": 110,
+          "mage": 110
+        }
+      },
+      {
+        "name": "Grounds of Deceit",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Grim Reaper",
+    "hp": 3900,
+    "xp": 5500,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 75,
+      "earth": 60,
+      "fire": 110,
+      "death": 20,
+      "energy": 110,
+      "holy": 110,
+      "ice": 35
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Drefia Grim Reaper Dungeons",
+        "city": "Darashia",
+        "levels": {
+          "knight": 170,
+          "paladin": 150,
+          "mage": 150
+        }
+      },
+      {
+        "name": "Drefia Wyrm Lair",
+        "city": "Darashia",
+        "levels": {
+          "knight": 90,
+          "paladin": 80,
+          "mage": 80
+        }
+      },
+      {
+        "name": "Hero Cave",
+        "city": "Edron",
+        "levels": {
+          "knight": 70,
+          "paladin": 60,
+          "mage": 50
+        }
+      },
+      {
+        "name": "Cemetery Quarter",
+        "city": "Yalahar",
+        "levels": {
+          "knight": 45,
+          "paladin": 40,
+          "mage": 40
+        }
+      },
+      {
+        "name": "Oramond Dungeon",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 160,
+          "paladin": 140,
+          "mage": 150
+        }
+      },
+      {
+        "name": "Abandoned Sewers",
+        "city": "Rathleton",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      }
+    ]
+  },
+  {
+    "name": "Dawnfire Asura",
+    "hp": 2900,
+    "xp": 3610,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 110,
+      "earth": 100,
+      "fire": 0,
+      "death": 80,
+      "energy": 105,
+      "holy": 110,
+      "ice": 110
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune",
+      "mana_drain"
+    ],
+    "respawns": [
+      {
+        "name": "Asura Palace",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      }
+    ]
+  },
+  {
+    "name": "Midnight Asura",
+    "hp": 3100,
+    "xp": 3700,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 100,
+      "earth": 110,
+      "fire": 90,
+      "death": 0,
+      "energy": 110,
+      "holy": 70,
+      "ice": 90
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune",
+      "mana_drain"
+    ],
+    "respawns": [
+      {
+        "name": "Asura Palace",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      }
+    ]
+  },
+  {
+    "name": "Frost Flower Asura",
+    "hp": 3500,
+    "xp": 4200,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 105,
+      "earth": 110,
+      "fire": 115,
+      "death": 80,
+      "energy": 100,
+      "holy": 70,
+      "ice": 0
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Asura Palace",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      }
+    ]
+  },
+  {
+    "name": "Frazzlemaw",
+    "hp": 4100,
+    "xp": 3740,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 95,
+      "earth": 80,
+      "fire": 90,
+      "death": 90,
+      "energy": 85,
+      "holy": 105,
+      "ice": 95
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Lower Roshamuul",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 150,
+          "paladin": 150,
+          "mage": 130
+        }
+      },
+      {
+        "name": "Guzzlemaw Valley",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 200,
+          "mage": 250
+        }
+      },
+      {
+        "name": "Upper Roshamuul",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 220,
+          "mage": 200
+        }
+      }
+    ]
+  },
+  {
+    "name": "Guzzlemaw",
+    "hp": 6400,
+    "xp": 6050,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 95,
+      "earth": 80,
+      "fire": 90,
+      "death": 90,
+      "energy": 85,
+      "holy": 105,
+      "ice": 95
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Guzzlemaw Valley",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 200,
+          "mage": 250
+        }
+      },
+      {
+        "name": "Upper Roshamuul",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 220,
+          "mage": 200
+        }
+      },
+      {
+        "name": "Roshamuul Prison",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      }
+    ]
+  },
+  {
+    "name": "Silencer",
+    "hp": 5400,
+    "xp": 5100,
+    "bestiary": "Medium",
+    "modifiers": {
+      "physical": 95,
+      "earth": 0,
+      "fire": 70,
+      "death": 35,
+      "energy": 85,
+      "holy": 125,
+      "ice": 85
+    },
+    "tags": [
+      "sense_invis",
+      "mana_drain"
+    ],
+    "respawns": [
+      {
+        "name": "Nightmare Isles",
+        "city": "Darama",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      }
+    ]
+  },
+  {
+    "name": "Grimeleech",
+    "hp": 9500,
+    "xp": 7216,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 100,
+      "earth": 60,
+      "fire": 80,
+      "death": 40,
+      "energy": 105,
+      "holy": 100,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune",
+      "mana_drain"
+    ],
+    "respawns": [
+      {
+        "name": "Grounds of Damnation",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Deceit",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Despair",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Fire",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Plague",
+        "city": "Farmine",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Halls of Ascension",
+        "city": "Farmine",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Hell Hub",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Vexclaw",
+    "hp": 8500,
+    "xp": 6248,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 95,
+      "earth": 60,
+      "fire": 25,
+      "death": 80,
+      "energy": 90,
+      "holy": 110,
+      "ice": 105
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune",
+      "mana_drain"
+    ],
+    "respawns": [
+      {
+        "name": "Grounds of Damnation",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Deceit",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Despair",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Destruction",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 400,
+          "paladin": 350,
+          "mage": 350
+        }
+      },
+      {
+        "name": "Grounds of Fire",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Undeath",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Halls of Ascension",
+        "city": "Farmine",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Hell Hub",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Hellflayer",
+    "hp": 14000,
+    "xp": 11720,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 100,
+      "earth": 80,
+      "fire": 30,
+      "death": 75,
+      "energy": 105,
+      "holy": 105,
+      "ice": 95
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Grounds of Damnation",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Despair",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Destruction",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 400,
+          "paladin": 350,
+          "mage": 350
+        }
+      },
+      {
+        "name": "Grounds of Fire",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Plague",
+        "city": "Farmine",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Grounds of Undeath",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Halls of Ascension",
+        "city": "Farmine",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      },
+      {
+        "name": "Hell Hub",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Falcon Knight",
+    "hp": 9000,
+    "xp": 6300,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 70,
+      "earth": 100,
+      "fire": 100,
+      "death": 50,
+      "energy": 100,
+      "holy": 110,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Falcon Bastion",
+        "city": "Farmine",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      }
+    ]
+  },
+  {
+    "name": "Falcon Paladin",
+    "hp": 8500,
+    "xp": 6900,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 90,
+      "earth": 100,
+      "fire": 100,
+      "death": 50,
+      "energy": 100,
+      "holy": 110,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Falcon Bastion",
+        "city": "Farmine",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      }
+    ]
+  },
+  {
+    "name": "Cobra Assassin",
+    "hp": 8200,
+    "xp": 6980,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 80,
+      "earth": 0,
+      "fire": 100,
+      "death": 100,
+      "energy": 100,
+      "holy": 100,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Cobra Bastion",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Cobra Scout",
+    "hp": 8500,
+    "xp": 7310,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 100,
+      "earth": 0,
+      "fire": 100,
+      "death": 100,
+      "energy": 100,
+      "holy": 100,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Cobra Bastion",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Cobra Vizier",
+    "hp": 8500,
+    "xp": 7650,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 90,
+      "earth": 0,
+      "fire": 100,
+      "death": 100,
+      "energy": 100,
+      "holy": 110,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune",
+      "chain"
+    ],
+    "respawns": [
+      {
+        "name": "Cobra Bastion",
+        "city": "Ankrahmun",
+        "levels": {
+          "knight": 350,
+          "paladin": 300,
+          "mage": 300
+        }
+      }
+    ]
+  },
+  {
+    "name": "Burster Spectre",
+    "hp": 6500,
+    "xp": 6000,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 0,
+      "earth": 100,
+      "fire": 120,
+      "death": 100,
+      "energy": 100,
+      "holy": 100,
+      "ice": 30
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Haunted Tomb",
+        "city": "Darashia",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      },
+      {
+        "name": "Buried Cathedral",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      }
+    ]
+  },
+  {
+    "name": "Ripper Spectre",
+    "hp": 3800,
+    "xp": 3500,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 30,
+      "earth": 80,
+      "fire": 120,
+      "death": 100,
+      "energy": 110,
+      "holy": 100,
+      "ice": 100
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Haunted Cellar",
+        "city": "Venore",
+        "levels": {
+          "knight": 200,
+          "paladin": 200,
+          "mage": 200
+        }
+      },
+      {
+        "name": "Buried Cathedral",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      }
+    ]
+  },
+  {
+    "name": "Gazer Spectre",
+    "hp": 4500,
+    "xp": 4200,
+    "bestiary": "Hard",
+    "modifiers": {
+      "physical": 15,
+      "earth": 100,
+      "fire": 30,
+      "death": 100,
+      "energy": 100,
+      "holy": 100,
+      "ice": 130
+    },
+    "tags": [
+      "sense_invis",
+      "para_immune"
+    ],
+    "respawns": [
+      {
+        "name": "Haunted Temple",
+        "city": "Port Hope",
+        "levels": {
+          "knight": 200,
+          "paladin": 250,
+          "mage": 200
+        }
+      },
+      {
+        "name": "Buried Cathedral",
+        "city": "Roshamuul",
+        "levels": {
+          "knight": 250,
+          "paladin": 250,
+          "mage": 250
+        }
+      }
+    ]
+  }
+]
