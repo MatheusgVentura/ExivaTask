@@ -1,11 +1,11 @@
 # ExivaTask — RubinOT Bounty Task Advisor
 
-Assistente determinístico, 100% local e gratuito (sem IA em runtime) com estética inspirada no cliente clássico/moderno do **Tibia**, projetado para otimizar decisões de **Bounty Tasks** no **RubinOT** em tempo real. O Tibia original serve apenas como base de dados.
+Assistente determinístico, 100% local e gratuito (sem IA em runtime) com estética própria inspirada no **Tibia**, projetado para otimizar decisões de **Bounty Tasks** no **RubinOT** em tempo real. O Tibia original serve apenas como base de dados.
 
 ## 1. Problema que Resolve
 Ao girar a roleta de Bounty Tasks, o jogador precisa cruzar rapidamente vários fatores para não perder tempo, supply ou morrer (HS):
 - Level do personagem vs. level real do respawn (que em OTs como o RubinOT pode divergir do TibiaWiki);
-- Modificador **Elite** e tier da task, indicado pelas estrelas do escudo (**Bronze ★ / Prata ★★ / Ouro ★★★ / Platina ★★★★**);
+- Modificador **Elite** e tier da task, indicado pelas estrelas do escudo (**Sem escudo / Prata ★ / Ouro ★★ / Platina ★★★**);
 - Fraquezas e imunidades elementais compatíveis com a vocação;
 - Riscos ocultos do kit da criatura (vê invisível, imune a paralyze, *chain* letal solo, mana drain);
 - Gestão de **Bounty Points**, **Elite Bounty Points (EBP)** e upgrades do **Bounty Talisman**.
@@ -20,11 +20,12 @@ O **ExivaTask** transforma toda essa análise em um motor de regras instantâneo
 Qualquer alteração recalcula instantaneamente o ranking, os elementos e os alertas, com persistência automática em `localStorage`:
 - **Vocação:** Elder Druid (`ED`), Master Sorcerer (`MS`), Elite Knight (`EK`), Royal Paladin (`RP`), Monk (`MO`).
 - **Level:** numérico, atualiza cálculos de risco na hora.
-- **Modificador de Risco:** `Elite` (a criatura causa +75% de dano e recebe 25% menos; valores do Tibia original, a confirmar no RubinOT).
+- **Modificador de Risco:** `Elite` (a criatura causa +75% de dano e recebe 25% menos; os 25% foram vistos no RubinOT, os 75% vêm do Tibia original).
 - **Controle de Recursos:** Reroll Tokens atuais (teto 10 ou 20).
 
 ### 2.2. Avaliador da Roleta (3 Slots)
-- Seleção rápida das 3 criaturas sorteadas (com busca/autocomplete) + Tier da task (`Bronze 1x`, `Prata 2x`, `Ouro 4x`, `Platina 8x`; valores do Tibia original, a confirmar no RubinOT).
+- Seleção rápida das 3 criaturas sorteadas (com busca/autocomplete) + Tier da task (`Sem escudo 1x`, `Prata ★ 2x`, `Ouro ★★ 4x`, `Platina ★★★ 8x`). 1x e 4x foram vistos no RubinOT; 2x e 8x vêm do Tibia original.
+- Dificuldade da task (`Iniciante`, `Adepto`, `Especialista`, `Mestre`), que filtra a busca e define os Bounty Points.
 - **Score de 0 a 100** com veredito visual imediato:
   - `PEGAR` (verde)
   - `OK` (amarelo)
@@ -63,11 +64,15 @@ O app **não faz scraping em tempo real**. Os dados são coletados sob demanda p
 
 ---
 
-## 4. Identidade Visual (Estética Tibia)
-- **Layout:** molduras chanfradas (`bevel`) inspiradas no cliente do Tibia, fundo escuro (`#1f1f1f` / `#2b2b2b` / `#3a3a3a`), tipografia compacta (`Verdana`, `Tahoma`), alta densidade de informação para leitura rápida.
+## 4. Identidade Visual (autêntica, inspirada em Tibia)
+Lembra o clima do Tibia, mas não copia as telas nem usa a arte do jogo.
+- **Peça central:** uma bússola em cada card (*exiva* é a magia que aponta o alvo). O anel e a agulha mostram o score, e o emblema da criatura fica no meio.
+- **Emblemas:** um por classe do Bestiary, do pacote [game-icons.net](https://game-icons.net) (CC BY 3.0, com crédito no rodapé).
+- **Layout:** placas de pedra azulada (`#1c2629`) com moldura de aço (`#587079`) e rebites de latão (`#d9a648`), fundo `#12191b`.
+- **Tipografia:** `Pixelify Sans` só em títulos e vereditos; textos e números em `Verdana`, para ler sem erro.
 - **Cores Elementais:**
-  - `Ice`: `#46C1FF` | `Earth`: `#4DFF4D` | `Fire`: `#FF5A36` | `Energy`: `#B66CFF` | `Holy`: `#FFE866` | `Death`: `#B0B0B0` | `Physical`: `#E0C8A0`
-- **Bordas de Tier:** Bronze (`#b0713a`), Prata (`#b8c4cc`), Ouro (`#e5b842`), Platina (`#63e6e2`).
+  - `Ice`: `#46C1FF` | `Earth`: `#4DFF4D` | `Fire`: `#FF7A4D` | `Energy`: `#C48CFF` | `Holy`: `#FFE866` | `Death`: `#B0B0B0` | `Physical`: `#E0C8A0`
+- **Escudos:** Sem escudo (`#7f949b`, tracejado), Prata ★ (`#cfdbe2`), Ouro ★★ (`#e5b842`), Platina ★★★ (`#63e6e2`).
 
 ---
 
@@ -82,6 +87,7 @@ exiva-task/
 ├── AGENTS.md
 ├── scripts/
 │   ├── fetch_tibiawiki.py       # Coleta base do Infobox_Creature
+│   ├── build_icons.mjs          # Copia do game-icons só os ícones usados
 │   └── merge_rubinot.py         # Mescla dados do RubinOT Wiki (/JSON/) -> creatures.json
 ├── src/
 │   ├── core/
@@ -103,6 +109,15 @@ exiva-task/
 
 ## 6. Roadmap
 - [x] **Fase 1 (MVP):** Painel do personagem reativo, 3 slots da roleta, `scoreEngine.ts` e estética Tibia base.
-- [ ] **Fase 2 (Dados):** Scripts Python para popular `creatures.json` via TibiaWiki Action API + JSONs do RubinOT Wiki.
-- [ ] **Fase 3 (Utilitários):** Calculadora do Bounty Talisman + sistema de overrides locais (`localStorage`) + autocomplete nos slots.
-- [ ] **Fase 4 (Polish):** Suporte a PWA, export/import de configurações em JSON, ícones/sprites temáticos e filtro de compatibilidade com equipamento ativo.
+- [ ] **Fase 2 (Dados):**
+  - [x] Todas as 742 criaturas das Bounty Tasks via TibiaWiki Action API.
+  - [ ] Dados próprios do RubinOT Wiki.
+- [ ] **Fase 3 (Utilitários):**
+  - [x] Autocomplete nos slots.
+  - [ ] Sistema de overrides locais (`localStorage`).
+  - [ ] Calculadora do Bounty Talisman.
+- [ ] **Fase 4 (Polish):**
+  - [x] Visual próprio com ícones temáticos.
+  - [ ] Suporte a PWA.
+  - [ ] Export/import de configurações em JSON.
+  - [ ] Filtro de compatibilidade com equipamento ativo.
