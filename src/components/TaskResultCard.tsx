@@ -1,40 +1,50 @@
-import type { Alert, Creature, Element, EvalResult, Verdict } from '../core/types';
+import { bountyPoints } from '../core/scoreEngine';
+import type { Alert, Creature, Difficulty, Element, EvalResult, Tier } from '../core/types';
+import { Icon } from './Icon';
+import { ScoreCompass } from './ScoreCompass';
 
 const ELEMENT_LABEL: Record<Element, string> = {
   physical: 'Physical', earth: 'Earth', fire: 'Fire', death: 'Death', energy: 'Energy', holy: 'Holy', ice: 'Ice',
 };
-const VERDICT_COLOR: Record<Verdict, string> = { PEGAR: '#5fd35f', OK: '#e8cf4a', REROLL: '#ff6b52' };
-const ALERT_COLOR: Record<Alert['severity'], string> = { danger: '#ff8a70', warning: '#e8cf4a', info: '#b0b0b0' };
+const ALERT_COLOR: Record<Alert['severity'], string> = { danger: 'var(--reroll)', warning: 'var(--ok)', info: 'var(--mist)' };
 const format = (n: number) => n.toLocaleString('pt-BR');
 
-export function TaskResultCard({ creature, result, isBest }: { creature: Creature; result: EvalResult; isBest: boolean }) {
+interface Props {
+  creature: Creature;
+  result: EvalResult;
+  tier: Tier;
+  difficulty: Difficulty;
+}
+
+export function TaskResultCard({ creature, result, tier, difficulty }: Props) {
   const { element, percent } = result.bestElement;
+  const points = bountyPoints(creature, tier, difficulty);
   return (
     <>
-      <div className="tibia-inset flex items-baseline justify-between" style={{ color: VERDICT_COLOR[result.verdict] }}>
-        <strong className="text-lg">{result.verdict}</strong>
-        <span>
-          {isBest && <span className="mr-2 text-[#dfdfdf]">★ Melhor</span>}
-          <strong className="text-lg">{result.score}</strong>/100
-        </span>
+      <ScoreCompass creatureClass={creature.class} score={result.score} verdict={result.verdict} />
+      <p className="flex items-baseline justify-center gap-3 font-display" style={{ color: `var(--${result.verdict.toLowerCase()})` }}>
+        <strong className="text-[28px] leading-none">{result.verdict}</strong>
+        <span className="num text-lg!">{result.score}<span className="text-xs text-[var(--mist)]">/100</span></span>
+      </p>
+      <div className="flex items-center gap-2 rounded-sm px-2 py-1.5" style={{ color: `var(--el-${element})`, background: `color-mix(in srgb, var(--el-${element}) 12%, transparent)` }}>
+        <Icon name={element} size={22} />
+        <span>Use <strong>{ELEMENT_LABEL[element]}</strong></span>
+        <strong className="num ml-auto">{percent}%</strong>
       </div>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-        <dt>HP / XP</dt>
-        <dd>{format(creature.hp)} / {format(creature.xp)}</dd>
-        <dt>Elemento</dt>
-        <dd style={{ color: `var(--el-${element})` }}>{ELEMENT_LABEL[element]} {percent}%</dd>
+      <dl className="facts">
+        <dt>Level seguro</dt>
+        <dd>{result.requiredLevel}{result.requiredLevel !== result.baseLevel && ` (${result.baseLevel} sem Elite)`}</dd>
         <dt>Respawn</dt>
-        <dd>{result.respawn ? `${result.respawn.name} (${result.respawn.city})` : 'Sem dado confiável'}</dd>
-        <dt>Level exigido</dt>
-        <dd>
-          {result.requiredLevel}
-          {result.requiredLevel !== result.baseLevel && ` (base ${result.baseLevel})`}
-        </dd>
+        <dd>{result.respawn ? [result.respawn.name, result.respawn.city].filter(Boolean).join(', ') : 'Sem hunt confiável'}</dd>
+        <dt>Vida / XP</dt>
+        <dd>{format(creature.hp)} / {format(creature.xp)}</dd>
+        <dt>Bounty Points</dt>
+        <dd>{points ?? 'Não cai nesta dificuldade'}</dd>
       </dl>
-      <ul className="flex flex-col gap-0.5">
+      <ul className="flex flex-col gap-1 border-t border-[var(--steel)] pt-2">
         {result.alerts.map((a) => (
-          <li key={a.text} style={{ color: ALERT_COLOR[a.severity] }}>
-            {a.severity === 'info' ? '•' : '⚠'} {a.text}
+          <li key={a.text} className="flex gap-1.5" style={{ color: ALERT_COLOR[a.severity] }}>
+            <span aria-hidden="true">{a.severity === 'info' ? '·' : '!'}</span>{a.text}
           </li>
         ))}
       </ul>

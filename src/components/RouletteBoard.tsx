@@ -1,11 +1,10 @@
-import { TIERS } from '../core/config';
-import { evaluate } from '../core/scoreEngine';
-import type { Creature, PlayerState, Slot, Tier } from '../core/types';
-import data from '../data/creatures.json';
+import { creatures, findCreature } from '../core/creatures';
+import { evaluate, inDifficulty } from '../core/scoreEngine';
+import type { PlayerState, Slot } from '../core/types';
+import { CreaturePicker } from './CreaturePicker';
+import { ScoreCompass } from './ScoreCompass';
+import { ShieldPicker } from './ShieldPicker';
 import { TaskResultCard } from './TaskResultCard';
-
-const creatures = [...(data as Creature[])].sort((a, b) => a.name.localeCompare(b.name));
-const byName = new Map(creatures.map((c) => [c.name.toLowerCase(), c]));
 
 interface Props {
   player: PlayerState;
@@ -16,55 +15,53 @@ interface Props {
 export function RouletteBoard({ player, slots, onChange }: Props) {
   const update = (index: number, patch: Partial<Slot>) =>
     onChange(slots.map((slot, i) => (i === index ? { ...slot, ...patch } : slot)));
+  const pool = creatures.filter((c) => inDifficulty(c, player.difficulty));
 
   const entries = slots.map((slot) => {
-    const creature = byName.get(slot.creature.trim().toLowerCase());
+    const creature = findCreature(slot.creature);
     return { slot, creature, result: creature && evaluate(creature, slot.tier, player) };
   });
-  const scores = entries.flatMap((e) => (e.result ? [e.result.score] : []));
-  const best = Math.max(...scores);
-  const allReroll = scores.length === slots.length && entries.every((e) => e.result?.verdict === 'REROLL');
+  const filled = entries.filter((e) => e.result);
+  // Só há "melhor" se alguma compensa. Empate: a que dá mais XP.
+  const best = filled.length > 1
+    ? filled
+        .filter((e) => e.result!.verdict !== 'REROLL')
+        .sort((a, b) => b.result!.score - a.result!.score || b.creature!.xp - a.creature!.xp)[0]
+    : undefined;
+  const allReroll = filled.length === slots.length && filled.every((e) => e.result!.verdict === 'REROLL');
 
   return (
     <>
-      <datalist id="creatures">
-        {creatures.map((c) => <option key={c.name} value={c.name} />)}
-      </datalist>
       {allReroll && (
-        <p className="tibia-panel text-[#ff8a70]" role="status">
+        <p className="panel border-[var(--reroll)]! px-3 py-2 text-[var(--reroll)]" role="status">
           {player.rerollTokens > 0
-            ? `Nenhuma compensa: use um Reroll Token (você tem ${player.rerollTokens}).`
-            : 'Nenhuma compensa e você está sem Reroll Tokens: espere o próximo token ou vá na de maior score com cuidado.'}
+            ? `Nenhuma compensa. Sorteie de novo: você tem ${player.rerollTokens} ${player.rerollTokens === 1 ? 'token' : 'tokens'}.`
+            : 'Nenhuma compensa e você está sem tokens. Espere o próximo ou vá na de maior score com cuidado.'}
         </p>
       )}
-      <div className="grid gap-2 md:grid-cols-3">
-        {entries.map(({ slot, creature, result }, i) => (
-          <section key={i} className="tibia-panel flex flex-col gap-2" style={{ borderColor: `var(--tier-${slot.tier})` }} aria-label={`Slot ${i + 1}`}>
-            <div className="flex gap-2">
-              <input
-                className="tibia-inset min-w-0 flex-1"
-                list="creatures"
-                placeholder="Criatura sorteada"
-                aria-label={`Criatura do slot ${i + 1}`}
-                value={slot.creature}
-                onFocus={(e) => e.target.select()}
-                onChange={(e) => update(i, { creature: e.target.value })}
-              />
-              <select className="tibia-inset" aria-label={`Tier do slot ${i + 1}`} value={slot.tier} onChange={(e) => update(i, { tier: e.target.value as Tier })}>
-                {Object.entries(TIERS).map(([id, t]) => (
-                  <option key={id} value={id}>{'★'.repeat(t.stars)} {t.label} {t.multiplier}x</option>
-                ))}
-              </select>
-            </div>
-            {creature && result ? (
-              <TaskResultCard creature={creature} result={result} isBest={scores.length > 1 && result.score === best} />
-            ) : (
-              <p className="py-6 text-center text-[#9a9a9a]">
-                {slot.creature.trim() ? 'Criatura ainda não está na base' : 'Escolha a criatura'}
-              </p>
-            )}
-          </section>
-        ))}
+      <div className="grid gap-3 md:grid-cols-3">
+        {entries.map((entry, i) => {
+          const { slot, creature, result } = entry;
+          return (
+            <section key={i} className={`panel flex flex-col gap-3 p-3 ${entry === best ? 'is-best' : ''}`} aria-label={`Task ${i + 1}`}>
+              <div className="flex min-h-8 items-center justify-between">
+                <ShieldPicker name={`shield-${i}`} value={slot.tier} onChange={(tier) => update(i, { tier })} />
+                {entry === best && <span className="best-tag">Melhor escolha</span>}
+              </div>
+              <CreaturePicker label={`Criatura da task ${i + 1}`} value={slot.creature} pool={pool} onChange={(name) => update(i, { creature: name })} />
+              {creature && result ? (
+                <TaskResultCard creature={creature} result={result} tier={slot.tier} difficulty={player.difficulty} />
+              ) : (
+                <>
+                  <ScoreCompass />
+                  <p className="pb-4 text-center text-[var(--mist)]">
+                    {slot.creature.trim() ? 'Escolha um nome da lista' : 'Digite o nome da criatura sorteada'}
+                  </p>
+                </>
+              )}
+            </section>
+          );
+        })}
       </div>
     </>
   );
