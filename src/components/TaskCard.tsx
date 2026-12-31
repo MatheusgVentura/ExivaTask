@@ -150,7 +150,7 @@ function Alerts({ alerts }: { alerts: Alert[] }) {
   const tags = alerts.filter((a) => a.severity === 'info');
   return (
     <div className="flex flex-col gap-1.5">
-      {alerts.map((a) => a.severity !== 'info' && <p key={a.text} style={{ color: ALERT_COLOR[a.severity] }}>{a.text}.</p>)}
+      {alerts.map((a) => a.severity !== 'info' && <p key={a.text} className="alert" style={{ color: ALERT_COLOR[a.severity] }}>{a.text}.</p>)}
       {tags.length > 0 && (
         <ul className="flex flex-wrap gap-1">
           {tags.map((a) => <li key={a.text} className="tag">{a.text}</li>)}

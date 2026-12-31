@@ -73,7 +73,7 @@ Lembra as janelas do cliente do Tibia, mas não copia a tela de Bounty Tasks do 
 - **Janelas:** pedra escura quase lisa, barra de título, cantos retos e relevo de 1px. Sem cenário, enfeite, neon ou gradiente chamativo.
 - **Botões e campos:** botão tem relevo e afunda quando selecionado (texto dourado); campo de digitar é liso, com borda cinza.
 - **Criaturas:** sprite animado da wiki do RubinOT (`npm run sprites`). É arte da CipSoft, então fica só no computador, fora do Git. Sem sprite, aparece um `?`.
-- **Tipografia:** `Verdana` em tudo.
+- **Tipografia:** `Verdana` em tudo; `Cinzel` só no nome do app.
 - **Cores Elementais:**
   - `Ice`: `#46C1FF` | `Earth`: `#4DFF4D` | `Fire`: `#FF5A36` | `Energy`: `#B66CFF` | `Holy`: `#FFE866` | `Death`: `#B0B0B0` | `Physical`: `#E0C8A0`
 - **Escudos:** 1x ferro (`#7a7a7a`, tracejado), 2x prata (`#b8c4cc`), 4x ouro (`#e5b842`), 8x platina (`#63e6e2`).
@@ -123,5 +123,5 @@ exiva-task/
 - [ ] **Fase 4 (Polish):**
   - [x] Visual de cliente do Tibia com sprites das criaturas.
   - [ ] Suporte a PWA.
-  - [ ] Export/import de configurações em JSON.
+  - [x] Export/import de configurações em JSON.
   - [ ] Filtro de compatibilidade com equipamento ativo.

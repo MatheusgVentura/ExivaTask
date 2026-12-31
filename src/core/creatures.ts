@@ -11,7 +11,7 @@ export const spriteSlug = (name: string) =>
   name.toLowerCase().replace(/\s*\(.*\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** Quem começa com o texto vem antes de quem só o contém. */
-export function searchCreatures(text: string, pool: Creature[], limit = 8) {
+export function searchCreatures(text: string, pool: Creature[], limit = 40) {
   const term = text.trim().toLowerCase();
   const starts = pool.filter((c) => c.name.toLowerCase().startsWith(term));
   const contains = pool.filter((c) => c.name.toLowerCase().indexOf(term) > 0);

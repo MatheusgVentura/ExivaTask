@@ -80,13 +80,14 @@ export function CreaturePicker({ label, value, pool, onChange, onClear, onEnter 
         <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="6" cy="6" r="4" /><path d="M9 9L13 13" /></svg>
       </div>
       {open && (
-        <ul id={`${id}-list`} role="listbox" aria-label="Criaturas" className="options">
+        <ul id={`${id}-list`} role="listbox" aria-label="Criaturas" className="options" onMouseDown={(e) => e.preventDefault()}>
           {options.map((c, i) => (
             <li
               key={c.name}
               id={`${id}-${i}`}
               role="option"
               aria-selected={i === active}
+              ref={i === active ? (el) => el?.scrollIntoView({ block: 'nearest' }) : undefined}
               onMouseEnter={() => setActive(i)}
               // mousedown vem antes do blur, que fecharia a lista.
               onMouseDown={(e) => {

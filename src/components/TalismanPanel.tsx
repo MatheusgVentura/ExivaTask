@@ -41,7 +41,7 @@ export function TalismanPanel({ talisman, onChange }: Props) {
           </div>
           <ul className="upgrades">
             <li className="head" aria-hidden="true">
-              <span>Atributo</span><span>Bônus</span><span>Nível</span><span>Próximo custa</span><span>Com seus pontos</span><span />
+              <span>Atributo</span><span>Bônus</span><span>Nível</span><span>Próximo custo</span><span>Com seus pontos</span><span className="text-right">Ação</span>
             </li>
             {(Object.keys(TALISMAN_STATS) as TalismanStat[]).map((stat) => {
               const { label } = TALISMAN_STATS[stat];

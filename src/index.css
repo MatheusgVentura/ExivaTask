@@ -12,9 +12,9 @@
   --titulo: #2b2a29;
   --borda: #0d0d0d;
   --campo-borda: #5a5a5a;
-  --pegar: #7cc46c;
+  --pegar: #4cd164;
   --ok: #ddb850;
-  --reroll: #e07a68;
+  --reroll: #e24c4c;
   --favorita: #e5b842;
   --armadilha: #d9534f;
   --el-ice: #46c1ff;
@@ -54,6 +54,12 @@ body {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
     padding: 4px 10px;
     font-weight: bold;
+  }
+  .logo {
+    color: #f0d88b;
+    font: 700 22px/28px Cinzel, Georgia, serif;
+    letter-spacing: 0.03em;
+    text-shadow: 1px 1px 0 #000;
   }
   .choosing {
     visibility: hidden;
@@ -140,8 +146,8 @@ body {
     color: var(--armadilha);
   }
   .tibia-btn.elite[aria-pressed='true'] {
-    border-color: #b84444;
-    background: #5c2323;
+    border-color: #a83232;
+    background: #5e1c1c;
     box-shadow: inset 2px 2px 0 rgb(0 0 0 / 20%);
     color: var(--branco);
   }
@@ -253,6 +259,9 @@ body {
     background: var(--campo);
     box-shadow: inset 1px 1px 0 rgb(255 255 255 / 20%), inset -1px -1px 0 rgb(0 0 0 / 60%), 2px 3px 0 rgb(0 0 0 / 60%);
     padding: 2px;
+    max-height: 206px;
+    overflow-y: auto;
+    scrollbar-color: #6b6964 var(--titulo);
   }
   .options li {
     display: flex;
@@ -358,6 +367,15 @@ body {
     }
   }
 
+  .alert {
+    align-self: flex-start;
+    border: 1px solid;
+    background: var(--campo);
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 15px;
+  }
   .tag {
     border: 1px solid #4a4a4a;
     background: #242424;
