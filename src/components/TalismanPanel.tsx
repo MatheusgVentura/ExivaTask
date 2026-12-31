@@ -1,7 +1,9 @@
-import { ELITE_GOALS, TALISMAN_MAX, TALISMAN_STATS, affordableUpgrades, nextCost, talismanBonus } from '../core/talismanMath';
-import type { TalismanStat } from '../core/talismanMath';
+import { useMemo } from 'react';
+import { ELITE_GOALS, TALISMAN_GOALS, TALISMAN_MAX, TALISMAN_STATS, affordableUpgrades, nextCost, planUpgrades, talismanBonus } from '../core/talismanMath';
+import type { TalismanGoal, TalismanPlan, TalismanStat } from '../core/talismanMath';
 import type { TalismanState } from '../storage';
 import { NumberField } from './NumberField';
+import { Segmented } from './Segmented';
 
 const MAX_POINTS = 9_999_999;
 const format = (n: number) => n.toLocaleString('pt-BR');
@@ -14,7 +16,8 @@ interface Props {
 }
 
 export function TalismanPanel({ talisman, onChange }: Props) {
-  const { points, elitePoints, levels } = talisman;
+  const { points, elitePoints, levels, goal } = talisman;
+  const plan = useMemo(() => planUpgrades(levels, points, goal), [levels, points, goal]);
   const setLevel = (stat: TalismanStat, level: number, left = points) =>
     onChange({ ...talisman, points: left, levels: { ...levels, [stat]: level } });
 
@@ -23,10 +26,19 @@ export function TalismanPanel({ talisman, onChange }: Props) {
       <section className="tibia-panel min-[1060px]:col-span-2" aria-labelledby="talisman-title">
         <header className="title-bar"><h2 id="talisman-title">Bounty Talisman</h2></header>
         <div className="flex flex-col gap-2.5 p-2.5">
-          <label className="flex items-center gap-2">
-            <span className="text-[var(--apagado)]">Bounty Points</span>
-            <NumberField className="w-24" min={0} max={MAX_POINTS} value={points} onChange={(value) => onChange({ ...talisman, points: value })} />
-          </label>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <label className="flex items-center gap-2">
+              <span className="text-[var(--apagado)]">Bounty Points</span>
+              <NumberField className="w-24" min={0} max={MAX_POINTS} value={points} onChange={(value) => onChange({ ...talisman, points: value })} />
+            </label>
+            <Segmented
+              inline
+              legend="Objetivo"
+              value={goal}
+              options={(Object.keys(TALISMAN_GOALS) as TalismanGoal[]).map((id) => ({ id, text: TALISMAN_GOALS[id].label }))}
+              onChange={(next) => onChange({ ...talisman, goal: next })}
+            />
+          </div>
           <ul className="upgrades">
             <li className="head" aria-hidden="true">
               <span>Atributo</span><span>Bônus</span><span>Nível</span><span>Próximo custa</span><span>Com seus pontos</span><span />
@@ -65,6 +77,7 @@ export function TalismanPanel({ talisman, onChange }: Props) {
               );
             })}
           </ul>
+          <Plan plan={plan} goal={goal} points={points} onApply={() => onChange({ ...talisman, points: plan.left, levels: plan.levels })} />
           <p className="text-[11px] text-[var(--apagado)]">Custos e bônus do Tibia original. Confira o próximo custo com a janela do jogo.</p>
         </div>
       </section>
@@ -91,5 +104,41 @@ export function TalismanPanel({ talisman, onChange }: Props) {
         </div>
       </section>
     </div>
+  );
+}
+
+function Plan({ plan, goal, points, onApply }: { plan: TalismanPlan; goal: TalismanGoal; points: number; onApply: () => void }) {
+  const { steps, spent, left, next } = plan;
+  const target = next && `${TALISMAN_STATS[next.stat].label}, ${missingText(next.missing).toLowerCase()}`;
+  const advice = !next
+    ? 'Os atributos deste objetivo ficam no máximo.'
+    : steps.length === 0
+      ? `Guarde seus pontos. Próximo: ${target}.`
+      : left > 0
+        ? `Guarde ${left === 1 ? 'o 1 que sobra' : `os ${format(left)} que sobram`}. Próximo: ${target}.`
+        : `Próximo: ${target}.`;
+  return (
+    <section className="plan" aria-label="Plano de compra">
+      <header>
+        <h3 className="font-bold text-[var(--destaque)]">Plano para {TALISMAN_GOALS[goal].label}</h3>
+        {spent > 0 && <span className="text-[var(--apagado)]">Gasta {format(spent)} de {plural(points, 'ponto', 'pontos')}</span>}
+      </header>
+      {steps.map(({ stat, from, to, cost }) => (
+        <p key={stat}>
+          <span>
+            <strong className="mr-2 text-[var(--pegar)]">+{to - from}</strong>
+            <span className="mr-2 text-[var(--branco)]">{TALISMAN_STATS[stat].label}</span>
+            <span className="inline-block text-[var(--apagado)]">{format(talismanBonus(stat, from))}% → {format(talismanBonus(stat, to))}%</span>
+          </span>
+          <span className="shrink-0">{plural(cost, 'ponto', 'pontos')}</span>
+        </p>
+      ))}
+      <div>
+        <span aria-live="polite">{advice}</span>
+        {steps.length > 0 && (
+          <button type="button" className="tibia-btn save shrink-0" title="Marca as compras aqui: desconta os pontos e sobe os níveis" onClick={onApply}>Aplicar plano</button>
+        )}
+      </div>
+    </section>
   );
 }

@@ -41,3 +41,61 @@ export function affordableUpgrades(level: number, points: number) {
   }
   return count;
 }
+
+export type TalismanGoal = 'xp' | 'profit' | 'bestiary' | 'survival';
+
+/** Quanto vale um nível de cada atributo para o objetivo. Quem não aparece fica fora do plano. */
+export const TALISMAN_GOALS: Record<TalismanGoal, { label: string; weights: Partial<TalismanLevels> }> = {
+  xp: { label: 'XP rápida', weights: { damage: 4, leech: 1 } },
+  profit: { label: 'Lucro', weights: { loot: 4, damage: 1 } },
+  bestiary: { label: 'Bestiary', weights: { bestiary: 4, damage: 1 } },
+  survival: { label: 'Sobrevivência', weights: { leech: 4, damage: 1 } },
+};
+
+export interface TalismanPlan {
+  /** Compras agrupadas por atributo, do mais importante para o menos. */
+  steps: { stat: TalismanStat; from: number; to: number; cost: number }[];
+  levels: TalismanLevels;
+  spent: number;
+  left: number;
+  /** Próxima compra ideal, ou null se os atributos do objetivo estão no máximo. */
+  next: { stat: TalismanStat; missing: number } | null;
+}
+
+/**
+ * Compra sempre o nível com mais valor por ponto. Quando os pontos não pagam o melhor,
+ * para e guarda, em vez de gastar em algo pior.
+ */
+export function planUpgrades(levels: TalismanLevels, points: number, goal: TalismanGoal): TalismanPlan {
+  const weights = Object.entries(TALISMAN_GOALS[goal].weights) as [TalismanStat, number][];
+  const after = { ...levels };
+  let left = points;
+  const best = () => {
+    let pick: { stat: TalismanStat; cost: number; value: number } | null = null;
+    for (const [stat, weight] of weights) {
+      const cost = nextCost(after[stat]);
+      if (cost !== null && (!pick || weight / cost > pick.value)) pick = { stat, cost, value: weight / cost };
+    }
+    return pick;
+  };
+
+  const spentOn: Partial<TalismanLevels> = {};
+  let pick = best();
+  while (pick && pick.cost <= left) {
+    left -= pick.cost;
+    after[pick.stat] += 1;
+    spentOn[pick.stat] = (spentOn[pick.stat] ?? 0) + pick.cost;
+    pick = best();
+  }
+
+  return {
+    steps: weights.flatMap(([stat]) => {
+      const cost = spentOn[stat];
+      return cost ? [{ stat, from: levels[stat], to: after[stat], cost }] : [];
+    }),
+    levels: after,
+    spent: points - left,
+    left,
+    next: pick && { stat: pick.stat, missing: pick.cost - left },
+  };
+}

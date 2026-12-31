@@ -1,11 +1,12 @@
 import { DIFFICULTIES, TIERS, VOCATIONS } from './core/config';
-import { TALISMAN_MAX, type TalismanLevels } from './core/talismanMath';
+import { TALISMAN_GOALS, TALISMAN_MAX, type TalismanGoal, type TalismanLevels } from './core/talismanMath';
 import type { Adjustment, Adjustments, Hunt, PlayerState, Slot } from './core/types';
 
 export interface TalismanState {
   points: number;
   elitePoints: number;
   levels: TalismanLevels;
+  goal: TalismanGoal;
 }
 
 export interface AppState {
@@ -19,7 +20,7 @@ const ADJUSTMENTS_KEY = 'exivatask:ajustes:v1';
 const DEFAULT: AppState = {
   player: { vocation: 'ED', level: 200, difficulty: 'expert', elite: false, rerollTokens: 5, tokenCap: 10 },
   slots: [0, 1, 2].map(() => ({ creature: '', tier: 'none' as const })),
-  talisman: { points: 0, elitePoints: 0, levels: { damage: 0, leech: 0, loot: 0, bestiary: 0 } },
+  talisman: { points: 0, elitePoints: 0, levels: { damage: 0, leech: 0, loot: 0, bestiary: 0 }, goal: 'xp' },
 };
 
 const int = (value: unknown, min: number, max: number, fallback: number) =>
@@ -53,6 +54,7 @@ export function loadState(): AppState {
         points: int(t?.points, 0, 9_999_999, 0),
         elitePoints: int(t?.elitePoints, 0, 9_999_999, 0),
         levels: { damage: upgrades('damage'), leech: upgrades('leech'), loot: upgrades('loot'), bestiary: upgrades('bestiary') },
+        goal: t && Object.hasOwn(TALISMAN_GOALS, t.goal) ? t.goal : DEFAULT.talisman.goal,
       },
     };
   } catch {

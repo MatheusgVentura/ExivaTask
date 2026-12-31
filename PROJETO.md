@@ -50,6 +50,7 @@ Regras puras em TypeScript sem chamadas externas:
 - Progressão de custo automática: `5 → 17 → 29 → 41...` (fórmula `custo(nivel) = 5 + 12 * (nivel - 1)`), com 95 níveis por atributo.
 - Bônus por nível: +0,5% a partir de 2,5% até 50% (`Bestiary`: +1% a partir de 5% até 100%). Valores do Tibia original, a conferir no RubinOT.
 - Mostra com os pontos atuais exatamente quais upgrades já podem ser comprados e quanto falta para o próximo.
+- **Otimizador:** monta o plano de compra pelo objetivo (`XP rápida` padrão, `Lucro`, `Bestiary`, `Sobrevivência`). Compra sempre o nível com mais valor por ponto e avisa quando vale guardar. Cada objetivo usa dois atributos, com peso 4 e 1 (`TALISMAN_GOALS`).
 - Tracker de metas de **Elite Bounty Points (EBP)**:
   - `1.000 EBP`: Dobro do limite de Reroll Tokens (10 → 20).
   - `2.500 EBP`: Bounty Talisman ativo em Weekly Tasks.

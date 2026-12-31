@@ -320,6 +320,25 @@ body {
     color: var(--apagado);
     font-size: 11px;
   }
+  .plan {
+    border: 1px solid var(--borda);
+    padding: 1px;
+  }
+  .plan > * {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    background: var(--campo);
+    padding: 5px 8px;
+  }
+  .plan > :nth-child(odd) {
+    background: var(--linha);
+  }
+  .plan > header {
+    flex-wrap: wrap;
+    background: var(--titulo);
+  }
   .narrow-only {
     display: none;
   }
