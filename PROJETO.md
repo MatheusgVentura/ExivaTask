@@ -91,8 +91,11 @@ exiva-task/
 ├── scripts/
 │   ├── fetch_tibiawiki.py       # Coleta base do Infobox_Creature
 │   ├── fetch_sprites.py         # Baixa os sprites para public/sprites/ (fora do Git)
-│   └── merge_rubinot.py         # Mescla dados do RubinOT Wiki (/JSON/) -> creatures.json
+│   ├── merge_rubinot.py         # Mescla dados do RubinOT Wiki (/JSON/) -> creatures.json
+│   └── build_icons.py           # Gera os ícones do app a partir de design/logo.jpg
+├── design/logo.jpg              # Logo original
 ├── src/
+│   ├── sw.js                    # Service worker: guarda o app para abrir offline
 │   ├── core/
 │   │   ├── types.ts             # Tipos compartilhados (Creature, PlayerState, EvalResult)
 │   │   ├── scoreEngine.ts       # Motor determinístico de pontuação e veredito
@@ -122,6 +125,6 @@ exiva-task/
   - [x] Calculadora do Bounty Talisman.
 - [ ] **Fase 4 (Polish):**
   - [x] Visual de cliente do Tibia com sprites das criaturas.
-  - [ ] Suporte a PWA.
+  - [x] Suporte a PWA: `npm run app` gera e abre o app; depois de instalado, ele abre sem o servidor.
   - [x] Export/import de configurações em JSON.
   - [ ] Filtro de compatibilidade com equipamento ativo.

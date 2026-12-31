@@ -15,6 +15,7 @@ export default function App() {
     <div className="mx-auto max-w-[1200px] p-2 sm:p-6">
       <main className="tibia-panel">
         <header className="title-bar justify-center">
+          <img src={`${import.meta.env.BASE_URL}icons/logo-64.png`} alt="" width="32" height="32" />
           <h1 className="logo">ExivaTask</h1>
         </header>
         <div className="flex flex-col gap-3 p-3">
