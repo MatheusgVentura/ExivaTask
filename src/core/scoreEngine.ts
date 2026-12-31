@@ -1,5 +1,5 @@
 import { DIFFICULTIES, ELITE, SCORE, TIERS, VOCATIONS } from './config';
-import type { Alert, Creature, Difficulty, EvalResult, PlayerState, Tier, Verdict } from './types';
+import type { Adjustment, Alert, Creature, Difficulty, EvalResult, PlayerState, Tier, Verdict } from './types';
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const scale = (value: number, range: { zero: number; full: number }) =>
@@ -25,7 +25,7 @@ export const bountyPoints = (creature: Creature, tier: Tier, difficulty: Difficu
  * O level da wiki é da área inteira (Dragon Lord aparece em hunt de level 9).
  * Por isso só valem respawns a partir do level mínimo estimado pela vida.
  */
-function pickRespawn(creature: Creature, player: PlayerState) {
+export function pickRespawn(creature: Creature, player: PlayerState) {
   const group = VOCATIONS[player.vocation].levelGroup;
   const floor = estimateFloor(creature.hp);
   const reliable = creature.respawns
@@ -34,14 +34,22 @@ function pickRespawn(creature: Creature, player: PlayerState) {
       return level !== null && level >= floor ? [{ name: r.name, city: r.city, level }] : [];
     })
     .sort((a, b) => a.level - b.level);
-  return { respawn: reliable[0] ?? null, baseLevel: reliable[0]?.level ?? estimateLevel(creature) };
+  const best = reliable[0];
+  return {
+    respawn: best ? { name: best.name, city: best.city } : null,
+    baseLevel: best?.level ?? estimateLevel(creature),
+  };
 }
 
-export function evaluate(creature: Creature, tier: Tier, player: PlayerState): EvalResult {
+export function evaluate(creature: Creature, tier: Tier, player: PlayerState, adjustment: Adjustment = {}): EvalResult {
   const alerts: Alert[] = [];
-  const { respawn, baseLevel } = pickRespawn(creature, player);
+  const wiki = pickRespawn(creature, player);
+  const { mark, level: adjusted } = adjustment;
+  const respawn = adjusted ? adjusted.hunt : wiki.respawn;
+  const baseLevel = adjusted?.value ?? wiki.baseLevel;
 
-  const requiredLevel = Math.round(baseLevel * (player.elite ? SCORE.eliteLevelFactor : 1));
+  const withElite = (level: number) => Math.round(level * (player.elite ? SCORE.eliteLevelFactor : 1));
+  const requiredLevel = withElite(baseLevel);
   const ratio = player.level / requiredLevel;
   const lethalChain = creature.tags.includes('chain_solo_lethal');
   const safe = ratio >= SCORE.safeRatio && !lethalChain;
@@ -61,17 +69,24 @@ export function evaluate(creature: Creature, tier: Tier, player: PlayerState): E
 
   if (creature.tags.includes('chain')) score -= SCORE.chainPenalty;
   if (creature.tags.includes('mana_drain')) score -= SCORE.manaDrainPenalty;
-  if (safe) score += TIERS[tier].bonus;
+  if (safe) score += TIERS[tier].bonus + (mark === 'favorite' ? SCORE.favoriteBonus : 0);
   else score = Math.min(score, SCORE.unsafeCap);
   if (lethalChain) score = Math.min(score, SCORE.lethalChainCap);
+  if (mark === 'trap') score = Math.min(score, SCORE.trapCap);
   score = Math.round(Math.min(100, Math.max(0, score)));
 
+  if (mark === 'trap') alerts.push({ severity: 'danger', text: 'Você marcou como armadilha: sempre Reroll' });
   if (!safe && !lethalChain) {
     alerts.push({ severity: 'danger', text: `Risco de morte: o level seguro estimado é ${requiredLevel}` });
   }
   if (lethalChain) alerts.push({ severity: 'danger', text: 'Chain letal para quem caça solo' });
   if (!safe && tier !== 'none') {
     alerts.push({ severity: 'warning', text: `Bônus de ${TIERS[tier].label} ignorado: não passou no filtro de sobrevivência` });
+  }
+  if (mark === 'favorite') {
+    alerts.push(safe
+      ? { severity: 'good', text: `Favorita: ${SCORE.favoriteBonus} pontos a mais no score` }
+      : { severity: 'warning', text: 'Favorita sem bônus: não passou no filtro de sobrevivência' });
   }
   if (bestElement.percent <= 0) {
     alerts.push({ severity: 'danger', text: 'Imune a todos os elementos da sua vocação' });
@@ -82,7 +97,7 @@ export function evaluate(creature: Creature, tier: Tier, player: PlayerState): E
   if (creature.tags.includes('mana_drain')) alerts.push({ severity: 'warning', text: 'Drena mana' });
   if (creature.tags.includes('sense_invis')) alerts.push({ severity: 'info', text: 'Vê invisível' });
   if (creature.tags.includes('para_immune')) alerts.push({ severity: 'info', text: 'Imune a paralyze' });
-  if (!respawn) alerts.push({ severity: 'info', text: 'Sem respawn confiável: level estimado pela vida' });
+  if (!respawn && !adjusted) alerts.push({ severity: 'info', text: 'Sem respawn confiável: level estimado pela vida' });
 
   const verdict: Verdict =
     score >= SCORE.verdict.take ? 'PEGAR' : score >= SCORE.verdict.ok ? 'OK' : 'REROLL';
@@ -92,9 +107,10 @@ export function evaluate(creature: Creature, tier: Tier, player: PlayerState): E
     verdict,
     safe,
     bestElement,
-    respawn: respawn && { name: respawn.name, city: respawn.city },
+    respawn,
     baseLevel,
     requiredLevel,
+    wikiRequiredLevel: adjusted ? withElite(wiki.baseLevel) : null,
     alerts,
   };
 }

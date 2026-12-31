@@ -39,9 +39,11 @@ Regras puras em TypeScript sem chamadas externas:
 3. **Eficiência de Conclusão:** bonifica HP baixo e respawns de alta densidade quando o level do jogador está confortável.
 4. **Multiplicador de Tier Seguro:** bônus de `Prata`/`Ouro`/`Platina` **só é aplicado se a criatura passar no filtro mínimo de sobrevivência**, evitando recomendar armadilhas só pelo multiplicador.
 
-### 2.4. Calibração Local (Overrides do RubinOT)
-- Permite sobrescrever o `levelRec` de qualquer respawn ou marcar uma criatura manualmente como `Trap` / `Favorita` direto na interface.
-- Salvo separadamente no `localStorage`, preservando intacto o arquivo base `creatures.json`.
+### 2.4. Calibração Local (Ajuste manual para o RubinOT)
+- O botão **Ajustar level** de cada task troca o level da wiki pelo que o HuntFinder do jogo mostra (sem Elite). O ajuste é por criatura e vale para **todas as vocações**.
+- Cada criatura pode ser marcada como `Favorita` (+5 pontos, só se for segura) ou `Armadilha` (sempre `REROLL`, score máximo 20).
+- A prévia mostra o novo veredito antes de salvar.
+- Salvo separadamente no `localStorage` (`exivatask:ajustes:v1`), preservando intacto o arquivo base `creatures.json`.
 
 ### 2.5. Calculadora do Bounty Talisman & EBP
 - Controle dos níveis atuais de `Damage Boost`, `Life Leech`, `Loot Boost` e `Bestiary Boost`.
@@ -64,15 +66,15 @@ O app **não faz scraping em tempo real**. Os dados são coletados sob demanda p
 
 ---
 
-## 4. Identidade Visual (autêntica, inspirada em Tibia)
-Lembra o clima do Tibia, mas não copia as telas nem usa a arte do jogo.
-- **Peça central:** uma bússola em cada card (*exiva* é a magia que aponta o alvo). O anel e a agulha mostram o score, e o emblema da criatura fica no meio.
-- **Emblemas:** um por classe do Bestiary, do pacote [game-icons.net](https://game-icons.net) (CC BY 3.0, com crédito no rodapé).
-- **Layout:** placas de pedra azulada (`#1c2629`) com moldura de aço (`#587079`) e rebites de latão (`#d9a648`), fundo `#12191b`.
-- **Tipografia:** `Pixelify Sans` só em títulos e vereditos; textos e números em `Verdana`, para ler sem erro.
+## 4. Identidade Visual (cliente do Tibia, direto e profissional)
+Lembra as janelas do cliente do Tibia, mas não copia a tela de Bounty Tasks do RubinOT. O desenho fica no Figma e vem sempre antes do código.
+- **Janelas:** pedra escura quase lisa, barra de título, cantos retos e relevo de 1px. Sem cenário, enfeite, neon ou gradiente chamativo.
+- **Botões e campos:** botão tem relevo e afunda quando selecionado (texto dourado); campo de digitar é liso, com borda cinza.
+- **Criaturas:** sprite animado da wiki do RubinOT (`npm run sprites`). É arte da CipSoft, então fica só no computador, fora do Git. Sem sprite, aparece um `?`.
+- **Tipografia:** `Verdana` em tudo.
 - **Cores Elementais:**
-  - `Ice`: `#46C1FF` | `Earth`: `#4DFF4D` | `Fire`: `#FF7A4D` | `Energy`: `#C48CFF` | `Holy`: `#FFE866` | `Death`: `#B0B0B0` | `Physical`: `#E0C8A0`
-- **Escudos:** Sem escudo (`#7f949b`, tracejado), Prata ★ (`#cfdbe2`), Ouro ★★ (`#e5b842`), Platina ★★★ (`#63e6e2`).
+  - `Ice`: `#46C1FF` | `Earth`: `#4DFF4D` | `Fire`: `#FF5A36` | `Energy`: `#B66CFF` | `Holy`: `#FFE866` | `Death`: `#B0B0B0` | `Physical`: `#E0C8A0`
+- **Escudos:** 1x ferro (`#7a7a7a`, tracejado), 2x prata (`#b8c4cc`), 4x ouro (`#e5b842`), 8x platina (`#63e6e2`).
 
 ---
 
@@ -87,7 +89,7 @@ exiva-task/
 ├── AGENTS.md
 ├── scripts/
 │   ├── fetch_tibiawiki.py       # Coleta base do Infobox_Creature
-│   ├── build_icons.mjs          # Copia do game-icons só os ícones usados
+│   ├── fetch_sprites.py         # Baixa os sprites para public/sprites/ (fora do Git)
 │   └── merge_rubinot.py         # Mescla dados do RubinOT Wiki (/JSON/) -> creatures.json
 ├── src/
 │   ├── core/
@@ -99,9 +101,10 @@ exiva-task/
 │   ├── components/
 │   │   ├── CharacterPanel.tsx   # Vocação, Level, Elite (tempo real)
 │   │   ├── RouletteBoard.tsx    # Seleção dos 3 slots da roleta + autocomplete
-│   │   ├── TaskResultCard.tsx   # Card ranqueado com veredito, elemento e alertas
+│   │   ├── TaskCard.tsx         # Janela da task: sprite, veredito, dados e alertas
+│   │   ├── AdjustForm.tsx       # Ajuste manual de level, Favorita e Armadilha
 │   │   └── TalismanPanel.tsx    # Calculadora de Bounty Points e EBP
-│   ├── index.css                # Classes temáticas .tibia-panel, .tibia-inset, .tibia-btn
+│   ├── index.css                # Tema: .window, .title-bar, .btn, .field, .facts
 │   └── App.tsx
 ```
 
@@ -114,10 +117,10 @@ exiva-task/
   - [ ] Dados próprios do RubinOT Wiki.
 - [ ] **Fase 3 (Utilitários):**
   - [x] Autocomplete nos slots.
-  - [ ] Sistema de overrides locais (`localStorage`).
+  - [x] Sistema de overrides locais (`localStorage`).
   - [ ] Calculadora do Bounty Talisman.
 - [ ] **Fase 4 (Polish):**
-  - [x] Visual próprio com ícones temáticos.
+  - [x] Visual de cliente do Tibia com sprites das criaturas.
   - [ ] Suporte a PWA.
   - [ ] Export/import de configurações em JSON.
   - [ ] Filtro de compatibilidade com equipamento ativo.

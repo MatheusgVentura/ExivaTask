@@ -9,7 +9,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "data": "python scripts/fetch_tibiawiki.py",
-    "icons": "node scripts/build_icons.mjs",
     "sprites": "python scripts/fetch_sprites.py"
   },
   "dependencies": {
@@ -17,8 +16,6 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@fontsource/pixelify-sans": "^6.0.0",
-    "@iconify-json/game-icons": "^1.2.4",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

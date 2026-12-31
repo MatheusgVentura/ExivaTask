@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import data from '../data/creatures.json';
 import { DIFFICULTIES, TIERS, VOCATIONS } from './config';
+import { spriteSlug } from './creatures';
 import { bountyPoints, estimateFloor, estimateLevel, evaluate, inDifficulty } from './scoreEngine';
 import type { Creature, Difficulty, PlayerState, Tier, Vocation } from './types';
 
@@ -103,6 +104,43 @@ it('fica entre 0 e 100 para toda a base, e mais level nunca piora o score', () =
       }
     }
   }
+});
+
+describe('ajuste manual', () => {
+  const p = player({ level: 300 });
+  const bulltaur = get('Bulltaur Forgepriest');
+  const hunt = { name: 'Bulltaur Lair', city: 'Venore' };
+
+  it('troca o level da wiki e muda o veredito', () => {
+    expect(evaluate(bulltaur, 'none', p)).toMatchObject({ score: 31, verdict: 'REROLL', wikiRequiredLevel: null });
+    const result = evaluate(bulltaur, 'none', p, { level: { value: 280, hunt } });
+    expect(result).toMatchObject({ score: 66, verdict: 'OK', requiredLevel: 280, wikiRequiredLevel: 400, respawn: hunt });
+  });
+
+  it('vale igual para todas as vocações e ainda soma o Elite', () => {
+    for (const vocation of Object.keys(VOCATIONS) as Vocation[]) {
+      const over = { level: { value: 280, hunt } };
+      expect(evaluate(bulltaur, 'none', player({ vocation }), over).requiredLevel).toBe(280);
+      expect(evaluate(bulltaur, 'none', player({ vocation, elite: true }), over).requiredLevel).toBe(420);
+    }
+  });
+
+  it('armadilha é sempre Reroll', () => {
+    for (const creature of creatures) {
+      const result = evaluate(creature, 'platinum', player({ level: 1000 }), { mark: 'trap' });
+      expect(result.score).toBeLessThanOrEqual(20);
+      expect(result.verdict).toBe('REROLL');
+    }
+  });
+
+  it('favorita só ganha pontos se for segura', () => {
+    expect(evaluate(get('Vulcongra'), 'none', p, { mark: 'favorite' }).score).toBe(evaluate(get('Vulcongra'), 'none', p).score + 5);
+    expect(evaluate(bulltaur, 'none', p, { mark: 'favorite' }).score).toBe(evaluate(bulltaur, 'none', p).score);
+  });
+});
+
+it('gera o nome do arquivo do sprite', () => {
+  expect(['Demon', "Knight's Apparition", 'Butterfly (Blue)'].map(spriteSlug)).toEqual(['demon', 'knight-s-apparition', 'butterfly']);
 });
 
 describe('recompensa', () => {

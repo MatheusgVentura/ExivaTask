@@ -1,17 +1,18 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { searchCreatures } from '../core/creatures';
 import type { Creature } from '../core/types';
-import { Icon, classIcon } from './Icon';
 
 interface Props {
   label: string;
   value: string;
   pool: Creature[];
   onChange: (name: string) => void;
+  onClear: () => void;
 }
 
-export function CreaturePicker({ label, value, pool, onChange }: Props) {
+export function CreaturePicker({ label, value, pool, onChange, onClear }: Props) {
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState<string | null>(null);
   const [active, setActive] = useState(0);
   const options = text === null ? [] : searchCreatures(text, pool);
@@ -25,7 +26,8 @@ export function CreaturePicker({ label, value, pool, onChange }: Props) {
   return (
     <div className="relative">
       <input
-        className="field w-full"
+        ref={input}
+        className="field w-full pr-14!"
         role="combobox"
         aria-label={label}
         aria-expanded={open}
@@ -56,6 +58,24 @@ export function CreaturePicker({ label, value, pool, onChange }: Props) {
           }
         }}
       />
+      <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center gap-1 text-[var(--apagado)]">
+        {(text ?? value) !== '' && (
+          <button
+            type="button"
+            className="clear"
+            aria-label={`Limpar ${label.toLowerCase()}`}
+            title="Limpar esta task"
+            onClick={() => {
+              setText(null);
+              onClear();
+              input.current?.focus();
+            }}
+          >
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" /></svg>
+          </button>
+        )}
+        <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="6" cy="6" r="4" /><path d="M9 9L13 13" /></svg>
+      </div>
       {open && (
         <ul id={`${id}-list`} role="listbox" aria-label="Criaturas" className="options">
           {options.map((c, i) => (
@@ -71,8 +91,8 @@ export function CreaturePicker({ label, value, pool, onChange }: Props) {
                 choose(c.name);
               }}
             >
-              <Icon name={classIcon(c.class)} size={20} />
               {c.name}
+              <span>{c.class}</span>
             </li>
           ))}
         </ul>

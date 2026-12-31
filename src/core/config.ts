@@ -45,6 +45,10 @@ export const SCORE = {
   safeRatio: 0.9,
   unsafeCap: 35,
   lethalChainCap: 20,
+  /** Criatura marcada como armadilha: nunca passa disto. */
+  trapCap: 20,
+  /** Pontos da favorita, só se ela for segura. */
+  favoriteBonus: 5,
   chainPenalty: 6,
   manaDrainPenalty: 4,
   /** % de dano que vale 0 e 1 na nota de elemento. */

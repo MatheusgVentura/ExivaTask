@@ -1,25 +1,25 @@
 import { creatures, findCreature } from '../core/creatures';
 import { evaluate, inDifficulty } from '../core/scoreEngine';
-import type { PlayerState, Slot } from '../core/types';
-import { CreaturePicker } from './CreaturePicker';
-import { ScoreCompass } from './ScoreCompass';
-import { ShieldPicker } from './ShieldPicker';
-import { TaskResultCard } from './TaskResultCard';
+import type { Adjustment, Adjustments, PlayerState, Slot } from '../core/types';
+import { TaskCard } from './TaskCard';
 
 interface Props {
   player: PlayerState;
   slots: Slot[];
+  adjustments: Adjustments;
   onChange: (slots: Slot[]) => void;
+  onAdjust: (name: string, adjustment?: Adjustment) => void;
 }
 
-export function RouletteBoard({ player, slots, onChange }: Props) {
+export function RouletteBoard({ player, slots, adjustments, onChange, onAdjust }: Props) {
   const update = (index: number, patch: Partial<Slot>) =>
     onChange(slots.map((slot, i) => (i === index ? { ...slot, ...patch } : slot)));
   const pool = creatures.filter((c) => inDifficulty(c, player.difficulty));
 
   const entries = slots.map((slot) => {
     const creature = findCreature(slot.creature);
-    return { slot, creature, result: creature && evaluate(creature, slot.tier, player) };
+    const adjustment = creature && adjustments[creature.name];
+    return { slot, creature, adjustment, result: creature && evaluate(creature, slot.tier, player, adjustment) };
   });
   const filled = entries.filter((e) => e.result);
   // Só há "melhor" se alguma compensa. Empate: a que dá mais XP.
@@ -33,35 +33,16 @@ export function RouletteBoard({ player, slots, onChange }: Props) {
   return (
     <>
       {allReroll && (
-        <p className="panel border-[var(--reroll)]! px-3 py-2 text-[var(--reroll)]" role="status">
+        <p className="border border-[var(--borda)] bg-[var(--campo)] px-2 py-1.5 text-[var(--reroll)]" role="status">
           {player.rerollTokens > 0
             ? `Nenhuma compensa. Sorteie de novo: você tem ${player.rerollTokens} ${player.rerollTokens === 1 ? 'token' : 'tokens'}.`
             : 'Nenhuma compensa e você está sem tokens. Espere o próximo ou vá na de maior score com cuidado.'}
         </p>
       )}
-      <div className="grid gap-3 md:grid-cols-3">
-        {entries.map((entry, i) => {
-          const { slot, creature, result } = entry;
-          return (
-            <section key={i} className={`panel flex flex-col gap-3 p-3 ${entry === best ? 'is-best' : ''}`} aria-label={`Task ${i + 1}`}>
-              <div className="flex min-h-8 items-center justify-between">
-                <ShieldPicker name={`shield-${i}`} value={slot.tier} onChange={(tier) => update(i, { tier })} />
-                {entry === best && <span className="best-tag">Melhor escolha</span>}
-              </div>
-              <CreaturePicker label={`Criatura da task ${i + 1}`} value={slot.creature} pool={pool} onChange={(name) => update(i, { creature: name })} />
-              {creature && result ? (
-                <TaskResultCard creature={creature} result={result} tier={slot.tier} difficulty={player.difficulty} />
-              ) : (
-                <>
-                  <ScoreCompass />
-                  <p className="pb-4 text-center text-[var(--mist)]">
-                    {slot.creature.trim() ? 'Escolha um nome da lista' : 'Digite o nome da criatura sorteada'}
-                  </p>
-                </>
-              )}
-            </section>
-          );
-        })}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,324px),1fr))] gap-2.5">
+        {entries.map((entry, i) => (
+          <TaskCard key={i} index={i} {...entry} player={player} pool={pool} best={entry === best} onChange={(patch) => update(i, patch)} onAdjust={onAdjust} />
+        ))}
       </div>
     </>
   );

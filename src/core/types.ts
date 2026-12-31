@@ -40,8 +40,25 @@ export interface Slot {
   tier: Tier;
 }
 
+export interface Hunt {
+  name: string;
+  city: string;
+}
+
+export type Mark = 'favorite' | 'trap';
+
+/** Ajuste manual de uma criatura para o RubinOT. Vale para todas as vocações. */
+export interface Adjustment {
+  mark?: Mark;
+  /** Substitui o level da wiki. `hunt` é null quando a wiki não tem hunt confiável. */
+  level?: { value: number; hunt: Hunt | null };
+}
+
+/** Ajustes por nome de criatura. */
+export type Adjustments = Record<string, Adjustment>;
+
 export interface Alert {
-  severity: 'danger' | 'warning' | 'info';
+  severity: 'danger' | 'warning' | 'good' | 'info';
   text: string;
 }
 
@@ -50,10 +67,12 @@ export interface EvalResult {
   verdict: Verdict;
   safe: boolean;
   bestElement: { element: Element; percent: number };
-  respawn: { name: string; city: string } | null;
-  /** Level de referência antes dos modificadores. */
+  respawn: Hunt | null;
+  /** Level de referência antes dos modificadores: o ajustado, se houver, ou o da wiki. */
   baseLevel: number;
   /** Level exigido já com Elite. */
   requiredLevel: number;
+  /** Level que a wiki exigiria (já com Elite), só quando foi ajustado. */
+  wikiRequiredLevel: number | null;
   alerts: Alert[];
 }

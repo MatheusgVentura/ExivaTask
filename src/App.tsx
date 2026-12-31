@@ -1,26 +1,37 @@
 import { useEffect, useState } from 'react';
 import { CharacterPanel } from './components/CharacterPanel';
-import { Icon } from './components/Icon';
 import { RouletteBoard } from './components/RouletteBoard';
-import { loadState, saveState } from './storage';
+import { loadAdjustments, loadState, saveAdjustments, saveState } from './storage';
 
 export default function App() {
   const [state, setState] = useState(loadState);
+  const [adjustments, setAdjustments] = useState(loadAdjustments);
   useEffect(() => saveState(state), [state]);
+  useEffect(() => saveAdjustments(adjustments), [adjustments]);
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-3 p-3">
-      <header className="flex items-center gap-2 text-[var(--brass)]">
-        <Icon name="compass" size={34} />
-        <h1 className="font-display text-[26px] leading-none">ExivaTask</h1>
-        <p className="ml-1 text-[var(--mist)]">Qual bounty vale a pena?</p>
-      </header>
-      <CharacterPanel player={state.player} onChange={(player) => setState((s) => ({ ...s, player }))} />
-      <RouletteBoard player={state.player} slots={state.slots} onChange={(slots) => setState((s) => ({ ...s, slots }))} />
-      <footer className="text-[11px] text-[var(--mist)]">
-        Levels e elementos vêm do Tibia original (TibiaWiki) e podem ser diferentes no RubinOT. Ícones:{' '}
+    <div className="mx-auto max-w-[1200px] p-2 sm:p-6">
+      <main className="window">
+        <header className="title-bar justify-center">
+          <h1 className="text-sm font-bold text-[var(--destaque)]">ExivaTask</h1>
+        </header>
+        <div className="flex flex-col gap-3 p-3">
+          <CharacterPanel player={state.player} onChange={(player) => setState((s) => ({ ...s, player }))} />
+          <RouletteBoard
+            player={state.player}
+            slots={state.slots}
+            adjustments={adjustments}
+            onChange={(slots) => setState((s) => ({ ...s, slots }))}
+            onAdjust={(name, adjustment) =>
+              setAdjustments(({ [name]: _, ...rest }) => (adjustment ? { ...rest, [name]: adjustment } : rest))
+            }
+          />
+        </div>
+      </main>
+      <footer className="mt-2 text-[11px] text-[var(--apagado)]">
+        Levels e elementos vêm do Tibia original (TibiaWiki) e podem ser diferentes no RubinOT. Caveira:{' '}
         <a className="underline" href="https://game-icons.net" target="_blank" rel="noreferrer">game-icons.net</a>, CC BY 3.0.
       </footer>
-    </main>
+    </div>
   );
 }
