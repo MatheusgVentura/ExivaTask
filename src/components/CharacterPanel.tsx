@@ -1,11 +1,12 @@
 import { DIFFICULTIES, VOCATIONS } from '../core/config';
 import type { Difficulty, PlayerState, Vocation } from '../core/types';
-import { LevelInput } from './LevelInput';
+import { NumberField } from './NumberField';
 import { Segmented } from './Segmented';
 
 interface Props {
   player: PlayerState;
   onChange: (player: PlayerState) => void;
+  onClear: () => void;
 }
 
 /** Caveira "death-skull" do game-icons.net (CC BY 3.0). */
@@ -15,7 +16,7 @@ const Skull = () => (
   </svg>
 );
 
-export function CharacterPanel({ player, onChange }: Props) {
+export function CharacterPanel({ player, onChange, onClear }: Props) {
   const set = (patch: Partial<PlayerState>) => onChange({ ...player, ...patch });
   const { rerollTokens, tokenCap } = player;
   return (
@@ -28,7 +29,7 @@ export function CharacterPanel({ player, onChange }: Props) {
       />
       <label>
         <span className="caption">Level</span>
-        <LevelInput value={player.level} onChange={(level) => set({ level })} />
+        <NumberField min={1} max={9999} value={player.level} onChange={(level) => set({ level })} />
       </label>
       <Segmented
         legend="Dificuldade"
@@ -38,19 +39,19 @@ export function CharacterPanel({ player, onChange }: Props) {
       />
       <div>
         <span className="caption" aria-hidden="true">Risco</span>
-        <button type="button" className="btn elite" aria-pressed={player.elite} title="A criatura causa +75% de dano e recebe 25% menos" onClick={() => set({ elite: !player.elite })}>
+        <button type="button" className="tibia-btn elite" aria-pressed={player.elite} title="A criatura causa +75% de dano e recebe 25% menos" onClick={() => set({ elite: !player.elite })}>
           {player.elite && <Skull />} Elite
         </button>
       </div>
       <div role="group" aria-label="Reroll Tokens">
         <span className="caption">Reroll Tokens</span>
         <div className="flex gap-[3px]">
-          <button type="button" className="btn" aria-label="Menos um token" disabled={rerollTokens <= 0} onClick={() => set({ rerollTokens: rerollTokens - 1 })}>−</button>
-          <output className={`field flex w-11 items-center ${rerollTokens === 0 ? 'is-empty' : ''}`} title={rerollTokens === 0 ? 'Você está sem tokens' : undefined}>{rerollTokens}</output>
-          <button type="button" className="btn" aria-label="Mais um token" disabled={rerollTokens >= tokenCap} onClick={() => set({ rerollTokens: rerollTokens + 1 })}>+</button>
+          <button type="button" className="tibia-btn" aria-label="Menos um token" disabled={rerollTokens <= 0} onClick={() => set({ rerollTokens: rerollTokens - 1 })}>−</button>
+          <output className={`tibia-inset flex w-11 items-center ${rerollTokens === 0 ? 'is-empty' : ''}`} title={rerollTokens === 0 ? 'Você está sem tokens' : undefined}>{rerollTokens}</output>
+          <button type="button" className="tibia-btn" aria-label="Mais um token" disabled={rerollTokens >= tokenCap} onClick={() => set({ rerollTokens: rerollTokens + 1 })}>+</button>
           <button
             type="button"
-            className="btn ghost"
+            className="tibia-btn ghost"
             title="Trocar o limite entre 10 e 20"
             onClick={() => {
               const cap = tokenCap === 10 ? 20 : 10;
@@ -59,6 +60,7 @@ export function CharacterPanel({ player, onChange }: Props) {
           >
             limite {tokenCap}
           </button>
+          <button type="button" className="tibia-btn" title="Limpa as três tasks" onClick={onClear}>Limpar</button>
         </div>
       </div>
     </section>

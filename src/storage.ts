@@ -1,9 +1,17 @@
 import { DIFFICULTIES, TIERS, VOCATIONS } from './core/config';
+import { TALISMAN_MAX, type TalismanLevels } from './core/talismanMath';
 import type { Adjustment, Adjustments, Hunt, PlayerState, Slot } from './core/types';
+
+export interface TalismanState {
+  points: number;
+  elitePoints: number;
+  levels: TalismanLevels;
+}
 
 export interface AppState {
   player: PlayerState;
   slots: Slot[];
+  talisman: TalismanState;
 }
 
 const KEY = 'exivatask:v1';
@@ -11,6 +19,7 @@ const ADJUSTMENTS_KEY = 'exivatask:ajustes:v1';
 const DEFAULT: AppState = {
   player: { vocation: 'ED', level: 200, difficulty: 'expert', elite: false, rerollTokens: 5, tokenCap: 10 },
   slots: [0, 1, 2].map(() => ({ creature: '', tier: 'none' as const })),
+  talisman: { points: 0, elitePoints: 0, levels: { damage: 0, leech: 0, loot: 0, bestiary: 0 } },
 };
 
 const int = (value: unknown, min: number, max: number, fallback: number) =>
@@ -21,6 +30,8 @@ export function loadState(): AppState {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<AppState> | null;
     const p = saved?.player;
+    const t = saved?.talisman;
+    const upgrades = (stat: keyof TalismanLevels) => int(t?.levels?.[stat], 0, TALISMAN_MAX, 0);
     const tokenCap = p?.tokenCap === 20 ? 20 : 10;
     return {
       player: {
@@ -38,6 +49,11 @@ export function loadState(): AppState {
           tier: slot && Object.hasOwn(TIERS, slot.tier) ? slot.tier : fallback.tier,
         };
       }),
+      talisman: {
+        points: int(t?.points, 0, 9_999_999, 0),
+        elitePoints: int(t?.elitePoints, 0, 9_999_999, 0),
+        levels: { damage: upgrades('damage'), leech: upgrades('leech'), loot: upgrades('loot'), bestiary: upgrades('bestiary') },
+      },
     };
   } catch {
     return DEFAULT;

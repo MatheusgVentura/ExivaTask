@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { creatures, findCreature } from '../core/creatures';
 import { evaluate, inDifficulty } from '../core/scoreEngine';
 import type { Adjustment, Adjustments, PlayerState, Slot } from '../core/types';
@@ -14,13 +15,13 @@ interface Props {
 export function RouletteBoard({ player, slots, adjustments, onChange, onAdjust }: Props) {
   const update = (index: number, patch: Partial<Slot>) =>
     onChange(slots.map((slot, i) => (i === index ? { ...slot, ...patch } : slot)));
-  const pool = creatures.filter((c) => inDifficulty(c, player.difficulty));
+  const pool = useMemo(() => creatures.filter((c) => inDifficulty(c, player.difficulty)), [player.difficulty]);
 
-  const entries = slots.map((slot) => {
+  const entries = useMemo(() => slots.map((slot) => {
     const creature = findCreature(slot.creature);
     const adjustment = creature && adjustments[creature.name];
     return { slot, creature, adjustment, result: creature && evaluate(creature, slot.tier, player, adjustment) };
-  });
+  }), [slots, adjustments, player]);
   const filled = entries.filter((e) => e.result);
   // Só há "melhor" se alguma compensa. Empate: a que dá mais XP.
   const best = filled.length > 1

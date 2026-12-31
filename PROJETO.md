@@ -47,12 +47,13 @@ Regras puras em TypeScript sem chamadas externas:
 
 ### 2.5. Calculadora do Bounty Talisman & EBP
 - Controle dos níveis atuais de `Damage Boost`, `Life Leech`, `Loot Boost` e `Bestiary Boost`.
-- Progressão de custo automática: `5 → 17 → 29 → 41...` (fórmula `custo(nivel) = 5 + 12 * (nivel - 1)`).
+- Progressão de custo automática: `5 → 17 → 29 → 41...` (fórmula `custo(nivel) = 5 + 12 * (nivel - 1)`), com 95 níveis por atributo.
+- Bônus por nível: +0,5% a partir de 2,5% até 50% (`Bestiary`: +1% a partir de 5% até 100%). Valores do Tibia original, a conferir no RubinOT.
 - Mostra com os pontos atuais exatamente quais upgrades já podem ser comprados e quanto falta para o próximo.
 - Tracker de metas de **Elite Bounty Points (EBP)**:
   - `1.000 EBP`: Dobro do limite de Reroll Tokens (10 → 20).
   - `2.500 EBP`: Bounty Talisman ativo em Weekly Tasks.
-  - Comparativo com compra de *Promotion Points* (Wheel of Destiny).
+  - (Pendente: falta o custo em EBP no RubinOT) Comparativo com compra de *Promotion Points* (Wheel of Destiny).
 
 ---
 
@@ -86,7 +87,6 @@ Lembra as janelas do cliente do Tibia, mas não copia a tela de Bounty Tasks do 
 ```text
 exiva-task/
 ├── PROJETO.md
-├── AGENTS.md
 ├── scripts/
 │   ├── fetch_tibiawiki.py       # Coleta base do Infobox_Creature
 │   ├── fetch_sprites.py         # Baixa os sprites para public/sprites/ (fora do Git)
@@ -104,7 +104,7 @@ exiva-task/
 │   │   ├── TaskCard.tsx         # Janela da task: sprite, veredito, dados e alertas
 │   │   ├── AdjustForm.tsx       # Ajuste manual de level, Favorita e Armadilha
 │   │   └── TalismanPanel.tsx    # Calculadora de Bounty Points e EBP
-│   ├── index.css                # Tema: .window, .title-bar, .btn, .field, .facts
+│   ├── index.css                # Tema: .tibia-panel, .tibia-inset, .tibia-btn
 │   └── App.tsx
 ```
 
@@ -115,10 +115,10 @@ exiva-task/
 - [ ] **Fase 2 (Dados):**
   - [x] Todas as 742 criaturas das Bounty Tasks via TibiaWiki Action API.
   - [ ] Dados próprios do RubinOT Wiki.
-- [ ] **Fase 3 (Utilitários):**
+- [x] **Fase 3 (Utilitários):**
   - [x] Autocomplete nos slots.
   - [x] Sistema de overrides locais (`localStorage`).
-  - [ ] Calculadora do Bounty Talisman.
+  - [x] Calculadora do Bounty Talisman.
 - [ ] **Fase 4 (Polish):**
   - [x] Visual de cliente do Tibia com sprites das criaturas.
   - [ ] Suporte a PWA.

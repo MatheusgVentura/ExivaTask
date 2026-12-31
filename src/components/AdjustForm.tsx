@@ -1,5 +1,5 @@
 import type { Hunt, Mark } from '../core/types';
-import { LevelInput } from './LevelInput';
+import { NumberField } from './NumberField';
 import { Segmented } from './Segmented';
 
 export interface Draft {
@@ -46,16 +46,16 @@ export function AdjustForm({ draft, hunt, wikiLevel, onChange, onSave, onCancel 
           <p className="text-[11px] text-[var(--apagado)]">{hunt ? 'Na wiki' : 'Estimado pela vida'}: {wikiLevel}</p>
         </div>
         <div className="flex shrink-0 gap-[3px]">
-          <button type="button" className="btn" aria-label={`Menos ${STEP} levels`} onClick={() => setLevel(draft.level - STEP)}>−</button>
-          <LevelInput label="Level da hunt no RubinOT" value={draft.level} onChange={setLevel} />
-          <button type="button" className="btn" aria-label={`Mais ${STEP} levels`} onClick={() => setLevel(draft.level + STEP)}>+</button>
+          <button type="button" className="tibia-btn" aria-label={`Menos ${STEP} levels`} onClick={() => setLevel(draft.level - STEP)}>−</button>
+          <NumberField min={1} max={9999} label="Level da hunt no RubinOT" value={draft.level} onChange={setLevel} />
+          <button type="button" className="tibia-btn" aria-label={`Mais ${STEP} levels`} onClick={() => setLevel(draft.level + STEP)}>+</button>
         </div>
       </div>
       <p className="text-[11px] text-[var(--apagado)]">Use o level que o HuntFinder do jogo mostra, sem Elite. Vale para todas as vocações.</p>
       <div className="mt-auto flex flex-wrap justify-end gap-1 pt-2">
-        <button type="button" className="btn ghost" disabled={draft.level === wikiLevel} onClick={() => setLevel(wikiLevel)}>Voltar ao da wiki</button>
-        <button type="button" className="btn" onClick={onCancel}>Cancelar</button>
-        <button type="submit" className="btn save">Salvar</button>
+        <button type="button" className="tibia-btn ghost" disabled={draft.level === wikiLevel} onClick={() => setLevel(wikiLevel)}>Voltar ao da wiki</button>
+        <button type="button" className="tibia-btn" onClick={onCancel}>Cancelar</button>
+        <button type="submit" className="tibia-btn save">Salvar</button>
       </div>
     </form>
   );

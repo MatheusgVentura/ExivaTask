@@ -36,12 +36,12 @@ body {
 }
 
 @layer components {
-  .window {
+  .tibia-panel {
     border: 1px solid var(--borda);
     background: #3a3937 var(--fundo-pedra);
     box-shadow: inset 1px 1px 0 rgb(255 255 255 / 15%), inset -1px -1px 0 rgb(0 0 0 / 40%);
   }
-  .window.is-best {
+  .tibia-panel.is-best {
     border-color: var(--destaque);
     box-shadow: none;
   }
@@ -69,7 +69,7 @@ body {
   }
 
   /* Campo de digitar: liso, com borda cinza. Botão: pedra com relevo. */
-  .field {
+  .tibia-inset {
     height: 28px;
     border: 1px solid var(--campo-borda);
     background: var(--campo);
@@ -78,17 +78,17 @@ body {
     font-variant-numeric: tabular-nums;
     appearance: textfield;
   }
-  .field::-webkit-inner-spin-button {
+  .tibia-inset::-webkit-inner-spin-button {
     appearance: none;
   }
-  .field::placeholder {
+  .tibia-inset::placeholder {
     color: var(--apagado);
   }
-  input.field:focus {
+  input.tibia-inset:focus {
     border-color: var(--destaque);
     outline: none;
   }
-  .field.is-empty {
+  .tibia-inset.is-empty {
     border-color: var(--armadilha);
     color: var(--armadilha);
   }
@@ -104,7 +104,7 @@ body {
     color: var(--branco);
   }
 
-  .btn {
+  .tibia-btn {
     display: inline-flex;
     height: 28px;
     align-items: center;
@@ -117,41 +117,41 @@ body {
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn:hover:not(:disabled) {
+  .tibia-btn:hover:not(:disabled) {
     color: var(--branco);
   }
-  .btn:active:not(:disabled),
-  .btn:has(:checked) {
+  .tibia-btn:active:not(:disabled),
+  .tibia-btn:has(:checked) {
     border-color: #75602f;
     background: var(--campo);
     box-shadow: inset 2px 2px 0 rgb(0 0 0 / 45%);
     color: #f0d88b;
   }
-  .btn:disabled {
+  .tibia-btn:disabled {
     cursor: default;
     opacity: 0.45;
   }
-  .btn.favorite:has(:checked) {
+  .tibia-btn.favorite:has(:checked) {
     border-color: var(--favorita);
     color: var(--favorita);
   }
-  .btn.trap:has(:checked) {
+  .tibia-btn.trap:has(:checked) {
     border-color: var(--armadilha);
     color: var(--armadilha);
   }
-  .btn.elite[aria-pressed='true'] {
+  .tibia-btn.elite[aria-pressed='true'] {
     border-color: #b84444;
     background: #5c2323;
     box-shadow: inset 2px 2px 0 rgb(0 0 0 / 20%);
     color: var(--branco);
   }
-  .btn.save {
+  .tibia-btn.save {
     border-color: #4a8a55;
     background: #2c5934;
     box-shadow: none;
     color: var(--branco);
   }
-  .btn.ghost {
+  .tibia-btn.ghost {
     border-color: var(--campo-borda);
     background: none;
     box-shadow: none;
@@ -299,6 +299,46 @@ body {
   .facts dd {
     text-align: right;
   }
+  /* Linhas do Talisman: tabela na tela larga, bloco compacto na estreita. */
+  .upgrades {
+    border: 1px solid var(--borda);
+    padding: 1px;
+  }
+  .upgrades li {
+    display: grid;
+    grid-template-columns: 118px 118px 130px 92px 1fr 82px;
+    align-items: center;
+    gap: 6px 8px;
+    background: var(--campo);
+    padding: 4px 8px;
+  }
+  .upgrades li:nth-child(odd) {
+    background: var(--linha);
+  }
+  .upgrades li.head {
+    background: var(--titulo);
+    color: var(--apagado);
+    font-size: 11px;
+  }
+  .narrow-only {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .upgrades li {
+      grid-template-columns: 1fr auto;
+      padding: 8px;
+    }
+    .upgrades li.head {
+      display: none;
+    }
+    .upgrades li > :nth-child(even) {
+      justify-self: end;
+    }
+    .narrow-only {
+      display: inline;
+    }
+  }
+
   .tag {
     border: 1px solid #4a4a4a;
     background: #242424;
@@ -308,7 +348,7 @@ body {
   }
 }
 
-:focus-visible:not(input.field),
+:focus-visible:not(input.tibia-inset),
 label:has(input[type='radio']:focus-visible) {
   outline: 2px solid var(--branco);
   outline-offset: 1px;

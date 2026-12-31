@@ -17,7 +17,7 @@ export function Segmented<T extends string>({ legend, value, options, onChange, 
       <legend className={fill ? 'sr-only' : 'caption'}>{legend}</legend>
       <div className={fill ? 'grid auto-cols-fr grid-flow-col gap-[3px]' : 'flex flex-wrap gap-[3px]'}>
         {options.map((o) => (
-          <label key={o.id} title={o.title} className={`btn ${o.className ?? ''}`}>
+          <label key={o.id} title={o.title} className={`tibia-btn ${o.className ?? ''}`}>
             <input type="radio" className="sr-only" name={name} checked={o.id === value} onChange={() => onChange(o.id)} aria-label={o.title} />
             {o.text}
           </label>

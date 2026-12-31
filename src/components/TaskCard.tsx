@@ -52,7 +52,7 @@ export function TaskCard({ index, slot, creature, result: saved, adjustment, pla
   const tag = draft ? 'Ajustando' : best ? 'Melhor escolha' : adjustment?.mark === 'trap' ? 'Armadilha' : adjustment?.mark === 'favorite' ? 'Favorita' : '';
 
   return (
-    <section className={`window flex flex-col ${best ? 'is-best' : ''}`} aria-label={`Task ${index + 1}`}>
+    <section id={`task-${index}`} className={`tibia-panel flex flex-col ${best ? 'is-best' : ''}`} aria-label={`Task ${index + 1}`}>
       <header className="title-bar justify-between">
         <h2>Task {index + 1}</h2>
         {tag ? <span className={tag === 'Armadilha' ? 'text-[var(--reroll)]' : 'text-[var(--destaque)]'}>{tag}</span> : !creature && <span className="choosing">Escolhendo</span>}
@@ -63,6 +63,7 @@ export function TaskCard({ index, slot, creature, result: saved, adjustment, pla
           value={slot.creature}
           pool={pool}
           onChange={(name) => onChange({ creature: name })}
+          onEnter={() => document.querySelector<HTMLInputElement>(`#task-${index + 1} [role=combobox]`)?.focus()}
           onClear={() => onChange({ creature: '', tier: 'none' })}
         />
         <div className="flex gap-3">
@@ -111,7 +112,7 @@ export function TaskCard({ index, slot, creature, result: saved, adjustment, pla
               <div className="mt-auto flex justify-end pt-2">
                 <button
                   type="button"
-                  className="btn"
+                  className="tibia-btn"
                   onClick={() => setEditing({ creature: creature.name, mark: adjustment?.mark ?? 'normal', level: result.baseLevel })}
                 >
                   {adjustment ? 'Mudar ajuste' : 'Ajustar level'}

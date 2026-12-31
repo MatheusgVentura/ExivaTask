@@ -8,9 +8,11 @@ interface Props {
   pool: Creature[];
   onChange: (name: string) => void;
   onClear: () => void;
+  /** Chamado quando a escolha é feita com Enter. */
+  onEnter: () => void;
 }
 
-export function CreaturePicker({ label, value, pool, onChange, onClear }: Props) {
+export function CreaturePicker({ label, value, pool, onChange, onClear, onEnter }: Props) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState<string | null>(null);
@@ -27,7 +29,7 @@ export function CreaturePicker({ label, value, pool, onChange, onClear }: Props)
     <div className="relative">
       <input
         ref={input}
-        className="field w-full pr-14!"
+        className="tibia-inset w-full pr-14!"
         role="combobox"
         aria-label={label}
         aria-expanded={open}
@@ -53,6 +55,7 @@ export function CreaturePicker({ label, value, pool, onChange, onClear }: Props)
           } else if (e.key === 'Enter') {
             e.preventDefault();
             choose(options[active].name);
+            onEnter();
           } else if (e.key === 'Escape') {
             setText(null);
           }

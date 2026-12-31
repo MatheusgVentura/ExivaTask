@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CharacterPanel } from './components/CharacterPanel';
 import { RouletteBoard } from './components/RouletteBoard';
+import { TalismanPanel } from './components/TalismanPanel';
 import { loadAdjustments, loadState, saveAdjustments, saveState } from './storage';
 
 export default function App() {
@@ -11,12 +12,16 @@ export default function App() {
 
   return (
     <div className="mx-auto max-w-[1200px] p-2 sm:p-6">
-      <main className="window">
+      <main className="tibia-panel">
         <header className="title-bar justify-center">
           <h1 className="text-sm font-bold text-[var(--destaque)]">ExivaTask</h1>
         </header>
         <div className="flex flex-col gap-3 p-3">
-          <CharacterPanel player={state.player} onChange={(player) => setState((s) => ({ ...s, player }))} />
+          <CharacterPanel
+            player={state.player}
+            onChange={(player) => setState((s) => ({ ...s, player }))}
+            onClear={() => setState((s) => ({ ...s, slots: s.slots.map(() => ({ creature: '', tier: 'none' })) }))}
+          />
           <RouletteBoard
             player={state.player}
             slots={state.slots}
@@ -26,6 +31,7 @@ export default function App() {
               setAdjustments(({ [name]: _, ...rest }) => (adjustment ? { ...rest, [name]: adjustment } : rest))
             }
           />
+          <TalismanPanel talisman={state.talisman} onChange={(talisman) => setState((s) => ({ ...s, talisman }))} />
         </div>
       </main>
       <footer className="mt-2 text-[11px] text-[var(--apagado)]">
